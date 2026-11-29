@@ -39,7 +39,7 @@ jobs:
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | head -1)
           "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk \
-            | grep -q '35:99:B6:CB:1F:40:BE:93:96:C1:6C:C1:5A:DD:CA:43:BF:FE:8F:45:3D:96:1C:86:81:44:5B:91:4B:1F:B3:3F'
+            | grep -qi '3599b6cb1f40be9396c16cc15addca43bffe8f453d961c8681445b914b1fb33f'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
