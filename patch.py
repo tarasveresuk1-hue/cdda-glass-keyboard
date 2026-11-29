@@ -629,6 +629,7 @@ NEWP = (_ip("pref_label_opacity", "labelOpacity", "100")
             public boolean getDefault() { return true; }
             public boolean get() { return cddaRepeat; }
             public void set(boolean val) { cddaRepeat = val; }
+            public int getFlags() { return 0; }
         });
 """)
 rep(G, "// Set initial values", NEWP + "// Set initial values")
