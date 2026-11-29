@@ -915,8 +915,9 @@ public final class LocaleHelper {
     public static Context wrap(Context base) {
         Locale locale = new Locale(saved(base));
         Locale.setDefault(locale);
-        android.content.res.Configuration conf =
-                new android.content.res.Configuration(base.getResources().getConfiguration());
+        // Override ONLY the locale. Copying the current configuration would
+        // freeze portrait orientation and width after the IME service starts.
+        android.content.res.Configuration conf = new android.content.res.Configuration();
         conf.setLocale(locale);
         return base.createConfigurationContext(conf);
     }
@@ -1104,19 +1105,6 @@ rep(V,
         cddaStopRepeat();
         super.onDetachedFromWindow();""")
 
-rep(IME_JAVA,
-    "        mConfigurationChanging = false;\n    }\n\n    @Override\n    public View onCreateInputView() {",
-    """        mConfigurationChanging = false;
-        // The view may still report the old width here. Rebuild once the new
-        // layout has settled so keys never stay half-width after rotation.
-        mHandler.postDelayed(new Runnable() {
-            public void run() {
-                if (mKeyboardSwitcher != null) reloadKeyboards();
-            }
-        }, 250);
-    }
-
-    @Override
-    public View onCreateInputView() {""")
+assert "android.content.res.Configuration();" in rd(P + "LocaleHelper.java")
 
 print("Glass/CDDA додатки застосовано")
