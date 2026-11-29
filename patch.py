@@ -598,7 +598,7 @@ rep(V, '    public boolean onTouchEvent(MotionEvent me) {\n        return onTouc
                     } else {
                         code = dx < 0 ? (dy < 0 ? -300 : -305) : (dy < 0 ? -302 : -307);
                     }
-                    mKeyboardActionListener.onKey(code, null);
+                    mKeyboardActionListener.onKey(code, null, -1, -1);
                     return true;
                 }
                 if (act == MotionEvent.ACTION_CANCEL) return true;
