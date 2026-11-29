@@ -594,15 +594,16 @@ wr(X, tt[:j] + NEW_PREFS + tt[j:])
 rep(V, '        final Paint paintHint = mPaintHint;',
 """        final Paint paintHint = mPaintHint;
         final GlobalKeyboardSettings glass = LatinIME.sKeyboardSettings;
-        int labelA = Math.round(255f * glass.keyboardOpacity / 100f * glass.labelOpacity / 100f);
-        paint.setAlpha(labelA);
-        paintHint.setAlpha(labelA);""")
+        int labelA = Math.round(255f * glass.labelOpacity / 100f);""")
 rep(V, '            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);',
 """            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
-            if (glass.labelColor != 0) paint.setColor(glass.labelColor);""")
+            if (glass.labelColor != 0) paint.setColor(glass.labelColor);
+            paint.setAlpha(labelA);""")
 rep(V, '        paintHint.setColor(mKeyHintColor);',
 """        paintHint.setColor(mKeyHintColor);
-        if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);""")
+        if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);
+        paint.setAlpha(labelA);
+        paintHint.setAlpha(labelA);""")
 
 # Жест CDDA: 8 напрямків будь-де на клавіатурі
 rep(V, '    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);',
