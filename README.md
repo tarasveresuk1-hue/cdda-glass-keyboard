@@ -12,7 +12,8 @@ CDDA is a keyboard-heavy roguelike. Stock phone keyboards do not have Ctrl, Esc,
 - **Key labels:** separate opacity, color, and letter outline (width, color, opacity) so the text stays readable over the game instead of turning into a dark blur.
 - **Label color and color presets:** Default, Green monochrome, Amber, Blue and White. Presets recolor fill, outline, labels and hints together.
 - **UA key** — one tap switches between English and Ukrainian. Enable Ukrainian once in the keyboard's *Input languages* settings.
-- **CDDA key** — toggles gamepad mode. While it is on, drag anywhere on the keyboard in one of eight directions to move your character (`y k u` / `h l` / `b j n`). A tap without dragging sends `.` (wait in CDDA). A sensitivity slider controls the gesture threshold, and the **How 8-direction movement works** button opens a built-in guide.
+- **CDDA key** — toggles gamepad mode. While it is on, drag anywhere on the keyboard in one of eight directions to move your character (`y k u` / `h l` / `b j n`). A tap without dragging sends `.` (wait in CDDA). A sensitivity slider controls the gesture threshold, **Repeat while holding** continuously repeats the movement at a configurable interval, and the **How 8-direction movement works** button opens a built-in guide.
+- **Apply CDDA preset** — one tap sets labels to 0% opacity, all glass layers to 5% and popups to 20% for maximum visibility over the game.
 - **Overlay mode** — a floating keyboard window with adjustable size, position and transparency, plus system buttons.
 - Upstream features are kept: Ctrl, Alt, Esc, Tab, arrow keys, number row, multiple layouts and physical-keyboard support.
 
