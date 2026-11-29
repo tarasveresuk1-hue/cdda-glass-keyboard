@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="english_ime_name">Glass Keyboard</string>
+    <string name="english_ime_settings">Налаштування Glass Keyboard</string>
+    <string name="english_ime_input_options">Параметри введення</string>
+    <string name="title_keyboard_view_settings">Налаштування вигляду клавіатури</string>
+    <string name="title_keyboard_height_portrait">Висота клавіатури, портретна орієнтація</string>
+    <string name="title_keyboard_height_landscape">Висота клавіатури, альбомна орієнтація</string>
+    <string name="title_key_layout_options">Параметри розкладки клавіш</string>
+    <string name="title_key_behavior_settings">Налаштування поведінки клавіш</string>
+    <string name="title_long_press_alternate_keys">Альтернативні клавіші при довгому натисканні</string>
+    <string name="title_suggested_punctuation">Запропоновані розділові знаки</string>
+    <string name="title_input_mode_settings">Налаштування режиму введення</string>
+    <string name="title_debugging">Налагодження</string>
+    <string name="title_input_connection_details">Відомості про з\'єднання введення</string>
+    <string name="title_version">Версія</string>
+    <string name="title_swipe_gestures">Жести свайпу (експериментально)</string>
+    <string name="title_hardware_key_actions">Дії апаратних клавіш</string>
+    <string name="vibrate_on_keypress">Вібрація при натисканні клавіш</string>
+    <string name="sound_on_keypress">Звук при натисканні клавіш</string>
+    <string name="popup_on_keypress">Спливаюче вікно при натисканні клавіш</string>
+    <string name="hit_correction">Виправляти помилки введення</string>
+    <string name="hit_correction_summary">Увімкнути виправлення помилок введення</string>
+    <string name="hit_correction_land">Помилки введення в альбомній орієнтації</string>
+    <string name="hit_correction_land_summary">Увімкнути виправлення помилок введення</string>
+    <string name="auto_correction">Підказки слів</string>
+    <string name="auto_correction_summary">Автоматично виправляти попереднє слово</string>
+    <string name="prediction">Підказки слів</string>
+    <string name="prediction_category">Налаштування підказок слів</string>
+    <string name="prediction_summary">Увімкнути автодоповнення під час введення</string>
+    <string name="auto_complete_dialog_title">Автодоповнення</string>
+    <string name="prediction_landscape">Збільшити розмір текстового поля</string>
+    <string name="prediction_landscape_summary">Приховувати підказки слів в альбомній орієнтації</string>
+    <string name="auto_cap">Автоматичні великі літери</string>
+    <string name="auto_cap_summary">Починати речення з великої літери</string>
+    <string name="auto_punctuate">Автопунктуація</string>
+    <string name="auto_punctuate_summary"></string>
+    <string name="quick_fixes">Швидкі виправлення</string>
+    <string name="quick_fixes_summary">Виправляє типові помилки введення</string>
+    <string name="show_suggestions">Показувати підказки</string>
+    <string name="show_suggestions_summary">Показувати запропоновані слова під час введення</string>
+    <string name="auto_complete">Автодоповнення</string>
+    <string name="auto_complete_summary">Пробіл і розділові знаки автоматично вставляють виділене слово</string>
+    <string name="prefs_settings_key">Показувати клавішу налаштувань</string>
+    <string name="settings_key_mode_auto_name">Авто</string>
+    <string name="settings_key_mode_always_show_name">Завжди показувати</string>
+    <string name="settings_key_mode_always_hide_name">Завжди приховувати</string>
+    <string-array name="settings_key_modes">
+        <item>@string/settings_key_mode_auto_name</item>
+        <item>@string/settings_key_mode_always_show_name</item>
+        <item>@string/settings_key_mode_always_hide_name</item>
+    </string-array>
+    <string name="bigram_suggestion">Підказки за біграмами</string>
+    <string name="bigram_suggestion_summary">Використовувати попереднє слово для покращення підказок</string>
+    <string-array name="prediction_modes">
+        <item>Немає</item>
+        <item>Базові</item>
+        <item>Розширені</item>
+    </string-array>
+    <string name="prediction_none" translatable="false">0</string>
+    <string name="tip_long_press">Утримуйте клавішу, щоб побачити діакритичні знаки (ø, ö тощо)</string>
+    <string name="tip_dismiss">Натисніть клавішу «Назад» \u21B6, щоб будь-коли закрити клавіатуру</string>
+    <string name="tip_access_symbols">Доступ до цифр і символів</string>
+    <string name="tip_add_to_dictionary">Натисніть і утримуйте крайнє ліве слово, щоб додати його до словника         </string>
+    <string name="touch_to_continue">Торкніться цієї підказки, щоб продовжити »</string>
+    <string name="touch_to_finish">Торкніться тут, щоб закрити підказку й почати введення!</string>
+    <string name="label_go_key">Перейти</string>
+    <string name="label_next_key">Далі</string>
+    <string name="label_done_key">Готово</string>
+    <string name="label_send_key">Надіслати</string>
+    <string name="label_symbol_key">\?123</string>
+    <string name="label_phone_key">123</string>
+    <string name="label_alpha_key">ABC</string>
+    <string name="label_alt_key">ALT</string>
+    <string name="voice_warning_title">Голосове введення</string>
+    <string name="voice_warning_locale_not_supported">Голосове введення наразі не підтримується для вашої мови, але працює англійською.</string>
+    <string name="voice_warning_may_not_understand">Голосове введення — експериментальна функція, що використовує мережеве розпізнавання мовлення Google.</string>
+    <string name="voice_warning_how_to_turn_off">Щоб вимкнути голосове введення, перейдіть до налаштувань клавіатури.</string>
+    <string name="voice_hint_dialog_message">Щоб скористатися голосовим введенням, натисніть кнопку мікрофона або проведіть пальцем по екранній клавіатурі.</string>
+    <string name="voice_listening">Говоріть</string>
+    <string name="voice_working">Обробка</string>
+    <string name="voice_initializing"></string>
+    <string name="voice_error">Помилка. Спробуйте ще раз.</string>
+    <string name="voice_network_error">Не вдалося з\'єднатися</string>
+    <string name="voice_too_much_speech">Помилка: забагато мовлення.</string>
+    <string name="voice_audio_error">Проблема зі звуком</string>
+    <string name="voice_server_error">Помилка сервера</string>
+    <string name="voice_speech_timeout">Мовлення не почуто</string>
+    <string name="voice_no_match">Збігів не знайдено</string>
+    <string name="voice_not_installed">Голосовий пошук не встановлено</string>
+    <string name="voice_swipe_hint"><b>Підказка:</b> проведіть пальцем по клавіатурі, щоб говорити</string>
+    <string name="voice_punctuation_hint"><b>Підказка:</b> наступного разу спробуйте вимовляти розділові знаки, як-от \"крапка\", \"кома\" або \"знак питання\".</string>
+    <string name="cancel">Скасувати</string>
+    <string name="ok">OK</string>
+    <string name="voice_input">Голосове введення</string>
+    <string-array name="voice_input_modes">
+        <item>На головній клавіатурі</item>
+        <item>На клавіатурі символів</item>
+        <item>Вимкнено</item>
+    </string-array>
+    <string name="voice_mode_main" translatable="false">0</string>
+    <string name="auto_submit_summary">Автоматично натискати Enter під час пошуку або переходу до наступного поля.</string>
+    <string name="close_the_keyboard"><font size="17"><b>Закрити клавіатуру\n</b></font><font size="3">\n</font>Натисніть клавішу «Назад».</string>
+    <string name="touch_and_hold"><font size="17"><b>Торкніться клавіші й утримуйте для додаткових варіантів\n</b></font><font size="3">\n</font>Доступ до розділових знаків і діакритики.</string>
+    <string name="keyboard_settings"><font size="17"><b>Налаштування клавіатури\n</b></font><font size="3">\n</font>Торкніться клавіші <b>\?123\</b> й утримуйте її.</string>
+    <string name="popular_domain_0">".com"</string>
+    <string name="popular_domain_1">".net"</string>
+    <string name="popular_domain_2">".org"</string>
+    <string name="popular_domain_3">".gov"</string>
+    <string name="popular_domain_4">".edu"</string>
+    <string name="selectInputMethod">Вибрати метод введення</string>
+    <string name="language_selection_title">Мови введення</string>
+    <string name="language_selection_summary">Проведіть пальцем по пробілу, щоб змінити мову</string>
+    <string name="hint_add_to_dictionary">\u2190 Торкніться ще раз, щоб зберегти</string>
+    <string name="has_dictionary">Словник доступний</string>
+    <string name="prefs_enable_log">Увімкнути відгуки користувачів</string>
+    <string name="prefs_description_log">Допоможіть покращити цей редактор методу введення, автоматично надсилаючи Google статистику використання та звіти про збої.</string>
+    <string name="prefs_enable_recorrection">Торкання для виправлення слів</string>
+    <string name="prefs_enable_recorrection_summary">Торкайтеся введених слів, щоб виправити їх</string>
+    <string name="pref_screen_feedback_title">Налаштування відгуку клавіш</string>
+    <string name="pref_screen_feedback_title_summary">Налаштування звуку клавіш, вібрації, спливаючого вікна тощо</string>
+    <string name="pref_screen_view_title">Налаштування теми та підписів</string>
+    <string name="pref_screen_view_title_summary">Налаштування теми та відображення підписів</string>
+    <string name="keyboard_layout">Тема клавіатури</string>
+    <string name="subtype_mode_voice">голос</string>
+    <string name="title_keyboard_mode_portrait">Режим клавіатури, портретна орієнтація</string>
+    <string name="title_keyboard_mode_landscape">Режим клавіатури, альбомна орієнтація</string>
+    <string-array name="keyboard_mode_entries">
+        <item>4-рядкова розкладка Gingerbread</item>
+        <item>5-рядкова компактна розкладка (лише US QWERTY!)</item>
+        <item>Повна 5-рядкова розкладка</item>
+    </string-array>
+    <string-array name="keyboard_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Перевизначення Ctrl-A (вибрати все)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A вимкнено. Використовуйте Ctrl-Alt-A або увімкніть його в налаштуваннях.</string>
+    <string name="default_ctrl_a_override" translatable="false">0</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Вимкнути Ctrl-A, натомість використовувати Ctrl-Alt-A</item>
+        <item>Повністю вимкнути Ctrl-A</item>
+        <item>Використовувати Ctrl-A (без перевизначення)</item>
+    </string-array>
+    <string-array name="ctrl_a_override_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Код клавіші Ctrl</string>
+    <string name="default_chording_ctrl_key" translatable="false">0</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Немає (ігнорується, коли не змінює інші клавіші)</item>
+        <item>Лівий Ctrl</item>
+        <item>Правий Ctrl</item>
+    </string-array>
+    <string-array name="chording_ctrl_key_values" translatable="false">
+        <item>0</item>
+        <item>113</item>
+        <item>114</item>
+    </string-array>
+    <string name="title_chording_alt_key">Код клавіші Alt</string>
+    <string name="default_chording_alt_key" translatable="false">0</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Немає (ігнорується, коли не змінює інші клавіші)</item>
+        <item>Лівий Alt</item>
+        <item>Правий Alt</item>
+    </string-array>
+    <string-array name="chording_alt_key_values" translatable="false">
+        <item>0</item>
+        <item>57</item>
+        <item>58</item>
+    </string-array>
+    <string name="title_chording_meta_key">Код клавіші Meta</string>
+    <string name="default_chording_meta_key" translatable="false">0</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Немає (ігнорується, коли не змінює інші клавіші)</item>
+        <item>Лівий Meta</item>
+        <item>Правий Meta</item>
+    </string-array>
+    <string-array name="chording_meta_key_values" translatable="false">
+        <item>0</item>
+        <item>117</item>
+        <item>118</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Підказки в альбомному режимі</string>
+    <string name="summary_suggestions_in_landscape_true">Так само, як у портретному режимі</string>
+    <string name="summary_suggestions_in_landscape_false">Приховувати підказки в альбомному режимі</string>
+    <string name="title_fullscreen_override">Повноекранний редактор в альбомному режимі</string>
+    <string name="summary_fullscreen_override_true">Вимкнено, використовувати стандартний вигляд</string>
+    <string name="summary_fullscreen_override_false">Увімкнено на малих пристроях</string>
+    <string name="title_force_keyboard_on">Показувати екранну клавіатуру</string>
+    <string name="summary_force_keyboard_on_true">Завжди</string>
+    <string name="summary_force_keyboard_on_false">Коли немає апаратної клавіатури</string>
+    <string name="title_keyboard_notification">Використовувати постійне сповіщення</string>
+    <string name="summary_keyboard_notification_true">Активувати клавіатуру торканням сповіщення</string>
+    <string name="summary_keyboard_notification_false">Без сповіщення</string>
+    <string name="title_application_category">Налаштування для окремих програм</string>
+    <string name="title_connectbot_tab_hack">Режим клавіші Tab для ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Увімкнути обхідне рішення для сумісності</string>
+    <string name="summary_connectbot_tab_hack_false">Надсилати звичайну подію клавіші Tab</string>
+    <string name="title_caps_lock">Режим подвійного торкання Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Застосовувати Shift Lock до клавіш-модифікаторів?</string>
+    <string name="summary_shift_lock_modifiers_true">Так, включно зі стрілками</string>
+    <string name="summary_shift_lock_modifiers_false">Ні, лише звичайні клавіші</string>
+    <string name="title_hint_mode">Підписи альтернативних клавіш</string>
+    <string-array name="hint_modes">
+        <item>Приховати підписи-підказки</item>
+        <item>Показувати розділові знаки ASCII</item>
+        <item>Показувати всі підписи-підказки</item>
+    </string-array>
+    <string-array name="hint_modes_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="default_hint_mode" translatable="false">1</string>
+    <string name="title_touch_pos">Налагодження позиції торкання екрана</string>
+    <string name="summary_touch_pos_true">Показувати відгук про місце торкання екрана</string>
+    <string name="summary_touch_pos_false">Вимкнено</string>
+    <string name="title_slide_keys">Події ковзання по клавішах</string>
+    <string-array name="slide_keys_entries">
+        <item>Ігнорувати клавіші під час ковзання (рекомендовано)</item>
+        <item>Надсилати першу торкнуту клавішу</item>
+        <item>Надсилати останню торкнуту клавішу</item>
+        <item>Надсилати першу й останню клавішу</item>
+        <item>Надсилати всі клавіші, торкнуті під час ковзання</item>
+    </string-array>
+    <string-array name="slide_keys_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string name="percent">відсотків</string>
+    <string name="title_top_row_scale">Корекція висоти 5-го рядка</string>
+    <string name="title_label_scale">Масштаб підписів клавіш</string>
+    <string name="title_candidate_scale">Масштаб підписів підказок</string>
+    <string name="title_vibrate_len">Тривалість вібрації</string>
+    <string name="title_click_volume">Гучність кліку клавіш</string>
+    <string name="default_click_volume" translatable="false">0.2</string>
+    <string name="title_click_method">Спосіб керування гучністю кліку</string>
+    <string name="default_click_method" translatable="false">0</string>
+    <string-array name="click_method_entries">
+        <item>Системний за замовчуванням (ігнорувати гучність кліку)</item>
+        <item>Абсолютна гучність кліку</item>
+        <item>Відповідно до гучності медіа</item>
+        <item>Обернено до гучності медіа</item>
+    </string-array>
+    <string-array name="click_method_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="title_long_press_duration">Тривалість довгого натискання</string>
+    <string name="title_render_mode">Метод малювання</string>
+    <string name="render_mode_unavailable">(не змінюється на цьому пристрої)</string>
+    <string-array name="render_mode_entries">
+        <item>Пряме малювання (економить пам\'ять)</item>
+        <item>Програмна буферизація (за замовчуванням)</item>
+        <item>Апаратне прискорення (експериментально)</item>
+    </string-array>
+    <string-array name="render_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Жести та дії клавіш</string>
+    <string name="pref_screen_actions_title_summary">Налаштування дій для жестів свайпу та апаратних клавіш</string>
+    <string name="title_swipe_up">Свайп угору</string>
+    <string name="title_swipe_down">Свайп униз</string>
+    <string name="title_swipe_left">Свайп уліво</string>
+    <string name="title_swipe_right">Свайп управо</string>
+    <string name="title_vol_up">Гучність вгору</string>
+    <string name="title_vol_down">Гучність вниз</string>
+    <string-array name="swipe_action_entries">
+        <item>(без дії)</item>
+        <item>Закрити клавіатуру</item>
+        <item>Перемкнути рядок розширення</item>
+        <item>Відкрити налаштування</item>
+        <item>Перемкнути підказки</item>
+        <item>Голосове введення</item>
+        <item>Перемкнути розкладку клавіатури</item>
+        <item>Збільшити висоту</item>
+        <item>Зменшити висоту</item>
+        <item>Попередня мова</item>
+        <item>Наступна мова</item>
+    </string-array>
+    <string-array name="swipe_action_values" translatable="false">
+        <item>none</item>
+        <item>close</item>
+        <item>extension</item>
+        <item>settings</item>
+        <item>suggestions</item>
+        <item>voice_input</item>
+        <item>full_mode</item>
+        <item>height_up</item>
+        <item>height_down</item>
+        <item>lang_prev</item>
+        <item>lang_next</item>
+    </string-array>
+    <string name="default_swipe_up" translatable="false">extension</string>
+    <string name="default_swipe_down" translatable="false">close</string>
+    <string name="default_swipe_left" translatable="false">none</string>
+    <string name="default_swipe_right" translatable="false">none</string>
+    <string name="default_vol_up" translatable="false">none</string>
+    <string name="default_vol_down" translatable="false">none</string>
+    <string name="title_popup_content">Вміст спливаючої міні-клавіатури</string>
+    <string-array name="popup_content_entries">
+        <item>Без спливаючих вікон</item>
+        <item>Без спливаючих вікон, використовувати автоповтор</item>
+        <item>Лише унікальні: 3 ⇒ ³, e ⇒ é</item>
+        <item>Додати з Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Додати верхній регістр: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Додати саму літеру: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string-array name="popup_content_values" translatable="false">
+        <item>256</item>
+        <item>768</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>7</item>
+    </string-array>
+    <string name="default_popup_content" translatable="false">1</string>
+    <string name="voice_not_enabled_warning">Голосове введення недоступне в цій версії.</string>
+    <string name="recorrect_warning">До відома: повторне виправлення працює некоректно на пристроях до Gingerbread через відсутність підтримки в операційній системі.</string>
+    <string name="no_market_warning">Не вдалося запустити Play Store.</string>
+    <string name="main_setup_configure_imes">Увімкнути клавіатуру</string>
+    <string name="main_setup_set_ime">Вибрати метод введення</string>
+    <string name="main_setup_get_dicts">Більше</string>
+    <string name="main_setup_input_lang">Мови введення</string>
+    <string name="main_setup_settings">Налаштування</string>
+    <string name="main_setup_test">Тест</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Увімкнення Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> — це новий метод введення для Android. Він <b>вимкнений за замовчуванням</b>, а з міркувань безпеки Android не дозволяє програмам змінювати налаштування методів введення. Виконайте наведені нижче кроки, щоб його активувати.<p>
+
+        <h3>Додайте клавіатуру до списку методів введення системи:</h3>
+        <blockquote>
+          <p>• Відкрийте системні налаштування введення, натиснувши кнопку <b>Увімкнути клавіатуру</b> вище.</p>
+          <p>• Знайдіть <i>Hacker's Keyboard</i> у списку методів введення й поставте позначку, щоб увімкнути його.</p>
+          <p>• Підтвердьте попередження системи. Система завжди показує це повідомлення під час увімкнення стороннього методу введення.</p>
+          <p>• Натисніть кнопку <i>Назад</i>, щоб повернутися на цю сторінку.</p>
+        </blockquote>
+
+        <h3>Виберіть активний метод введення:</h3>
+        <blockquote>
+          <p>• Натисніть кнопку <b>Вибрати метод введення</b> вище.</p>
+          <p>• Виберіть <i>Hacker's Keyboard</i> зі списку.</p>
+        </blockquote>
+
+        <h3>Необов’язково: виберіть мови введення:</h3>
+        <blockquote>
+          <p>• Натисніть кнопку <b>Мови введення</b> вище, щоб вибрати потрібні розкладки клавіатури. Це <b>обов’язково</b> налаштувати, якщо ви хочете використовувати мову або розкладку, відмінну від тієї, що відповідає мові вашої системи за замовчуванням.</p>
+          <p>• Натисніть кнопку <i>Назад</i>, щоб повернутися на цю сторінку.</p>
+          <p>• Під час введення проводьте пальцем по пробілу горизонтально, щоб перемикатися між вибраними розкладками.
+        </blockquote>
+
+        <h3>Необов’язково: встановіть пакети словників автодоповнення:</h3>
+        <blockquote>
+          <p>• Натисніть кнопку <b>Більше</b> вище, щоб виконати пошук у Play Store за іменем розробника клавіатури — буде показано безкоштовні пакети словників автодоповнення, які можна завантажити.</p>
+        </blockquote>
+
+        <h2>Додаткова інформація</h2>
+        <p>Більше відомостей, зокрема посібник користувача, трекер помилок і групу обговорень, дивіться на <a href='https://github.com/klausw/hackerskeyboard'>вебсторінці проєкту</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Тест</string>
+    <string name="seek_pref_0">0%</string>
+    <string name="seek_pref_val">x%</string>
+    <string name="seek_pref_max">100%</string>
+    <string name="notification_channel_name">Glass Keyboard</string>
+    <string name="notification_channel_description">Glass Keyboard</string>
+    <string name="notification_action_settings">Налаштування</string>
+
+    <string name="added_word">Додане слово: %s</string>
+    <string name="voice_input_modes_summary">Режими голосового введення:</string>
+    <string name="auto_submit">Автоматичне надсилання</string>
+    <string name="subtype_mode_keyboard">Клавіатура</string>
+    <string name="title_keyboard_opacity">Прозорість клавіатури</string>
+    <string name="title_overlay_mode">Накладання поверх застосунку</string>
+    <string name="summary_overlay_on">Застосунок зберігає розмір; клавіатура плаває поверх</string>
+    <string name="summary_overlay_off">Застосунок зменшується, щоб звільнити місце для клавіатури</string>
+</resources>

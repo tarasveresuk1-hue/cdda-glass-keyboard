@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glass_screen_title">Glass: вигляд і прозорість</string>
+    <string name="glass_screen_summary">Прозорість, контур і заливка кнопок, режим накладання</string>
+    <string name="glass_cat_transparency">Прозорість</string>
+    <string name="glass_cat_buttons">Кнопки</string>
+    <string name="glass_total_opacity">Загальна прозорість (усього)</string>
+    <string name="glass_bg_opacity">Прозорість тла клавіатури</string>
+    <string name="glass_popup_opacity">Прозорість спливних підказок</string>
+    <string name="glass_own_style">Власний стиль кнопок</string>
+    <string name="glass_own_style_summary">Заокруглені кнопки з регульованою заливкою та контуром</string>
+    <string name="glass_fill_opacity">Прозорість заливки кнопок</string>
+    <string name="glass_fill_color">Колір заливки кнопок</string>
+    <string name="glass_outline_width">Товщина контуру</string>
+    <string name="glass_outline_opacity">Прозорість контуру</string>
+    <string name="glass_outline_color">Колір контуру</string>
+    <string name="glass_corner_radius">Радіус заокруглення</string>
+    <string-array name="glass_fill_names">
+        <item>Чорний</item><item>Темно-сірий</item><item>Темно-синій</item>
+        <item>Темно-зелений</item><item>Темно-червоний</item><item>Сірий</item>
+    </string-array>
+    <string-array name="glass_fill_values">
+        <item>#000000</item><item>#333333</item><item>#1E3A5F</item>
+        <item>#1F4D2B</item><item>#5A1E1E</item><item>#666666</item>
+    </string-array>
+    <string-array name="glass_outline_names">
+        <item>Білий</item><item>Зелений</item><item>Блакитний</item>
+        <item>Жовтий</item><item>Оранжевий</item><item>Червоний</item>
+    </string-array>
+    <string-array name="glass_outline_values">
+        <item>#FFFFFF</item><item>#00E676</item><item>#00E5FF</item>
+        <item>#FFEB3B</item><item>#FF9800</item><item>#FF5252</item>
+    </string-array>
+</resources>

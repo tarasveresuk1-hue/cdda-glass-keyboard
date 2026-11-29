@@ -75,6 +75,14 @@ if 'android:exported' not in t:
 t = t.replace('<uses-permission',
     '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission', 1)
 wr(M, t)
+# Per-app language switch (Android 13+): English default, Ukrainian optional
+wr(M, rd(M).replace('<application ', '<application android:localeConfig="@xml/locales_config" ', 1))
+wr("app/src/main/res/xml/locales_config.xml", """<?xml version="1.0" encoding="utf-8"?>
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="uk" />
+</locale-config>
+""")
 
 P = "app/src/main/java/org/pocketworkstation/pckeyboard/"
 L = P + "LatinIME.java"
@@ -188,6 +196,7 @@ wr("app/src/main/res/values/glass.xml", """<?xml version="1.0" encoding="utf-8"?
     <string name="glass_cat_buttons">Buttons</string>
     <string name="glass_total_opacity">Overall opacity (everything)</string>
     <string name="glass_bg_opacity">Keyboard background opacity</string>
+    <string name="glass_popup_opacity">Popup key preview opacity</string>
     <string name="glass_own_style">Own button style</string>
     <string name="glass_own_style_summary">Rounded buttons with adjustable fill and outline</string>
     <string name="glass_fill_opacity">Button fill opacity</string>
@@ -416,7 +425,7 @@ t = t[:k] + """
                     android:defaultValue="100" hk:minValue="0" hk:maxValue="100" hk:step="5"
                     hk:displayFormat="%.0f%%"
                     android:key="pref_popup_opacity"
-                    android:title="Popup opacity" android:persistent="true" />""" + t[k:]
+                    android:title="@string/glass_popup_opacity" android:persistent="true" />""" + t[k:]
 wr(X, t)
 
 # --- прозорість меню довгого натискання
@@ -435,6 +444,10 @@ GLASS_ARRAYS = """
     <string-array name="glass_preset_values">
         <item>default</item><item>green</item><item>amber</item><item>blue</item><item>white</item>
     </string-array>"""
+# Повний український переклад замість неповного upstream values-uk/strings.xml
+wr("app/src/main/res/values-uk/strings.xml", rd("uk-strings.xml"))
+wr("app/src/main/res/values-uk/glass.xml", rd("uk-glass.xml"))
+
 GLASS_STRINGS = {
     "values/strings.xml": """
     <string name="glass_label_opacity">Key label opacity</string>
