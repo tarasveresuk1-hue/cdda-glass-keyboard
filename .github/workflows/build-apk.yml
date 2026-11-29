@@ -1,0 +1,40 @@
+name: Build Glass Keyboard APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ glass-cdda-improvements ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-26" "build-tools;26.0.2" "ndk;21.4.7075529" "cmake;3.10.2.4988404"
+
+      - name: Install Gradle 4.10.3
+        run: |
+          curl -fsSL -o gradle.zip https://services.gradle.org/distributions/gradle-4.10.3-bin.zip
+          unzip -q gradle.zip
+
+      - name: Patch sources and build APK
+        run: |
+          sed -i 's/jcenter()/jcenter(); mavenCentral()/' build.gradle
+          python3 patch.py
+          ./gradle-4.10.3/bin/gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlassKeyboard-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
