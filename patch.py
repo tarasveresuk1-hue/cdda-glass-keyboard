@@ -96,12 +96,6 @@ rep("app/src/main/res/values/strings.xml",
 rep("app/src/main/res/values/strings.xml",
     '<string name="no_market_warning">Unable to launch Play Store.</string>',
     '<string name="no_market_warning">Open the project on GitHub instead.</string>')
-rep("uk-strings.xml",
-    '<string name="main_setup_get_dicts">Більше</string>',
-    '<string name="main_setup_get_dicts">Проєкт</string>')
-rep("uk-strings.xml",
-    '<string name="no_market_warning">Не вдалося запустити Play Store.</string>',
-    '<string name="no_market_warning">Відкрийте проєкт на GitHub.</string>')
 L = P + "LatinIME.java"
 rep(L, "import android.support.v4.app.NotificationCompat;",
        "import androidx.core.app.NotificationCompat;\nimport androidx.core.content.ContextCompat;")
