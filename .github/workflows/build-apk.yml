@@ -3,11 +3,13 @@ name: Build Glass Keyboard APK
 on:
   workflow_dispatch:
   push:
-    branches: [ glass-cdda-improvements ]
+    branches: [ glass-cdda-improvements, main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -33,9 +35,21 @@ jobs:
           python3 patch.py
           ./gradle-7.6.4/bin/gradle assembleDebug --no-daemon --stacktrace
 
+      - name: Verify signing certificate
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | head -1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk \
+            | grep -q '35:99:B6:CB:1F:40:BE:93:96:C1:6C:C1:5A:DD:CA:43:BF:FE:8F:45:3D:96:1C:86:81:44:5B:91:4B:1F:B3:3F'
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: GlassKeyboard-APK
+          name: GlassKeyboard
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish to latest release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload latest app/build/outputs/apk/debug/app-debug.apk --clobber --rename GlassKeyboard.apk

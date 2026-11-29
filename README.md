@@ -1,31 +1,47 @@
-# Glass Keyboard
+# Glass Keyboard for CDDA
 
-Transparent on-screen keyboard for Android, built for playing **Cataclysm: DDA on a phone**. Fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) 1.40.7 (Apache 2.0): full PC-style layout with Ctrl, Alt, Esc, Tab and arrow keys.
+A transparent, full-layout Android keyboard built for playing **Cataclysm: Dark Days Ahead (CDDA)** on a phone.
 
-**Current build:** `1.40.7-glass3`, `versionCode 1040009`. All CI builds are signed with the checked-in `app/glass-debug.jks`, so new builds install **as updates** over each other. The first install over the old `latest` release still needs a one-time uninstall — that APK was signed with a different debug key.
+CDDA is a keyboard-heavy roguelike. Stock phone keyboards do not have Ctrl, Esc, Tab or arrow keys, and they cover half of the game screen. Glass Keyboard gives you the keys the game needs in a compact, transparent layout so you can keep watching the map while you play.
 
-## Why for CDDA
-- The keyboard floats over the game, so the game does not shrink or leave a black strip under the keys.
-- Adjustable transparency lets you see the map through the keyboard.
-- All keys CDDA needs are on the keyboard: Esc, Tab, Ctrl, Alt, F-keys, arrows.
+**Based on:** [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) **1.40.7** (Apache License 2.0). This is a patched community build, not an official Hacker's Keyboard release.
+
+## What this build adds
+
+- **Glass look:** adjustable fill and outline colors, fill/outline opacity, corner radius, border width and popup opacity.
+- **Key label opacity** — a separate slider that makes only the letters transparent; the key shapes stay visible.
+- **Label color and color presets:** Default, Green monochrome, Amber, Blue and White. Presets recolor fill, outline, labels and hints together.
+- **UA key** — one tap switches between English and Ukrainian. Enable Ukrainian once in the keyboard's *Input languages* settings.
+- **CDDA key** — toggles gamepad mode. While it is on, drag anywhere on the keyboard in one of eight directions to move your character (`y k u` / `h l` / `b j n`). A tap without dragging sends `.` (wait in CDDA). A sensitivity slider controls the gesture threshold.
+- **Overlay mode** — a floating keyboard window with adjustable size, position and transparency, plus system buttons.
+- Upstream features are kept: Ctrl, Alt, Esc, Tab, arrow keys, number row, multiple layouts and physical-keyboard support.
 
 ## Download
-[GlassKeyboard.apk (latest)](https://github.com/tarasveresuk1-hue/glass-keyboard/releases/download/latest/GlassKeyboard.apk)
 
-## Setup for CDDA
-1. Install the APK and enable it: Settings > System > Keyboard > On-screen keyboard.
-2. Open the keyboard settings and turn on "Overlay on top of app".
-3. Set opacity to about 40-60%.
-4. In CDDA: Options > Graphics, set Software rendering to No.
+Get **`GlassKeyboard.apk`** from the [latest release](../../releases/latest). The filename is always the same; it is always the newest build.
 
-## New in this version
-- **Key label opacity** — separate slider, makes only the letters transparent (background stays as-is).
-- **Key label color / color presets** — including **Green monochrome**; instantly recolors fill, outline, labels and hints.
-- **UA / CDDA keys** at the bottom row. `UA` toggles English ↔ Ukrainian (Ukrainian must be enabled once in *Input languages*). `CDDA` toggles the gamepad mode.
-- **CDDA gesture mode** — drag anywhere on the keyboard in one of 8 directions to move (`y k u / h l / b j n`). A tap without dragging sends `.` (wait in CDDA).
-- Gesture sensitivity slider (16–160 px).
+- Package: `org.pocketworkstation.pckeyboard.alpha`
+- Signing certificate SHA-256: `35:99:B6:CB:1F:40:BE:93:96:C1:6C:C1:5A:DD:CA:43:BF:FE:8F:45:3D:96:1C:86:81:44:5B:91:4B:1F:B3:3F`
+- The signing key (`app/glass-debug.jks`) is committed to this public repository for reproducible hobby builds. Do not reuse that key for anything else.
 
-## Notes
-- Debug-signed build, installs alongside the original Hacker's Keyboard.
-- Tested on OnePlus Nord, Android 16. Overlay behavior may differ on other devices.
-- Build: clone upstream 1.40.7 into this folder, run `python3 patch.py`, then build the `app` module with Gradle.
+## Install and update
+
+1. Download `GlassKeyboard.apk` and allow installation from this source.
+2. Enable **Glass Keyboard** in Settings → System → Languages & input → On-screen keyboard.
+3. To update, install the new APK over the old one.
+
+If Android reports a package conflict on the first update, uninstall the old Glass Keyboard once: the very first public build used a different debug key. All current and future builds use the key above, so later updates install normally.
+
+## How it is built
+
+This repository keeps the upstream sources unmodified and stores the changes in `patch.py`. To build:
+
+1. Clone Hacker's Keyboard **1.40.7** into this folder.
+2. Run `python3 patch.py`.
+3. Build the `app` module with Gradle 7.6.4 and Android SDK 34 (GitHub Actions does this automatically).
+
+The CI workflow signs every build with the same keystore and verifies the certificate before publishing.
+
+## License
+
+Upstream code: Apache License 2.0. See [README-hackerskeyboard.txt](README-hackerskeyboard.txt) for the original documentation.
