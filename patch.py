@@ -872,6 +872,19 @@ public class GlassApp extends Application {
 
 wr(M, rd(M).replace("<application ", '<application android:name=".GlassApp" ', 1))
 
+# Усі екрани мають стартувати з тією самою мовою, що й сервіс
+for name in ("Main", "InputLanguageSelection", "PrefScreenActions", "PrefScreenView", "PrefScreenFeedback"):
+    f = P + name + ".java"
+    t = rd(f)
+    pat = re.compile(r'(public class ' + re.escape(name) + r' extends [\s\S]*?\{)')
+    if not pat.search(t): sys.exit("НЕ ЗНАЙДЕНО клас для мови: " + name)
+    wr(f, pat.sub(lambda m: m.group(1) + """
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LocaleHelper.wrap(base));
+    }
+""", t, count=1))
+
 SET = P + "LatinIMESettings.java"
 rep(SET,
     "    @Override\n    protected void onCreate(Bundle icicle) {",
