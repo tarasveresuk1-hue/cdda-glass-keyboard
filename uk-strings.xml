@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="english_ime_name">Glass Keyboard</string>
-    <string name="english_ime_settings">Налаштування Glass Keyboard</string>
+    <string name="english_ime_name">CDDA Скляна клавіатура</string>
+    <string name="english_ime_settings">Налаштування CDDA Скляної клавіатури</string>
     <string name="english_ime_input_options">Параметри введення</string>
     <string name="title_keyboard_view_settings">Налаштування вигляду клавіатури</string>
     <string name="title_keyboard_height_portrait">Висота клавіатури, портретна орієнтація</string>
@@ -339,14 +339,14 @@
     <string name="main_setup_test">Тест</string>
     <string name="main_body"><Data>
       <![CDATA["
-        <h2>Увімкнення Hacker's Keyboard</h2>
+        <h2>Увімкнення CDDA Glass Keyboard</h2>
 
-        <p><i>Hacker's Keyboard</i> — це новий метод введення для Android. Він <b>вимкнений за замовчуванням</b>, а з міркувань безпеки Android не дозволяє програмам змінювати налаштування методів введення. Виконайте наведені нижче кроки, щоб його активувати.<p>
+        <p><i>CDDA Glass Keyboard</i> — це новий метод введення для Android. Він <b>вимкнений за замовчуванням</b>, а з міркувань безпеки Android не дозволяє програмам змінювати налаштування методів введення. Виконайте наведені нижче кроки, щоб його активувати.<p>
 
         <h3>Додайте клавіатуру до списку методів введення системи:</h3>
         <blockquote>
           <p>• Відкрийте системні налаштування введення, натиснувши кнопку <b>Увімкнути клавіатуру</b> вище.</p>
-          <p>• Знайдіть <i>Hacker's Keyboard</i> у списку методів введення й поставте позначку, щоб увімкнути його.</p>
+          <p>• Знайдіть <i>CDDA Glass Keyboard</i> у списку методів введення й поставте позначку, щоб увімкнути його.</p>
           <p>• Підтвердьте попередження системи. Система завжди показує це повідомлення під час увімкнення стороннього методу введення.</p>
           <p>• Натисніть кнопку <i>Назад</i>, щоб повернутися на цю сторінку.</p>
         </blockquote>
@@ -354,7 +354,7 @@
         <h3>Виберіть активний метод введення:</h3>
         <blockquote>
           <p>• Натисніть кнопку <b>Вибрати метод введення</b> вище.</p>
-          <p>• Виберіть <i>Hacker's Keyboard</i> зі списку.</p>
+          <p>• Виберіть <i>CDDA Glass Keyboard</i> зі списку.</p>
         </blockquote>
 
         <h3>Необов’язково: виберіть мови введення:</h3>
@@ -377,8 +377,8 @@
     <string name="seek_pref_0">0%</string>
     <string name="seek_pref_val">x%</string>
     <string name="seek_pref_max">100%</string>
-    <string name="notification_channel_name">Glass Keyboard</string>
-    <string name="notification_channel_description">Glass Keyboard</string>
+    <string name="notification_channel_name">CDDA Скляна клавіатура</string>
+    <string name="notification_channel_description">CDDA Скляна клавіатура</string>
     <string name="notification_action_settings">Налаштування</string>
 
     <string name="added_word">Додане слово: %s</string>

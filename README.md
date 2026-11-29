@@ -1,8 +1,8 @@
-# Glass Keyboard for CDDA
+# CDDA Glass Keyboard
 
-A transparent, full-layout Android keyboard built for playing **Cataclysm: Dark Days Ahead (CDDA)** on a phone.
+A transparent full-layout Android keyboard for **Cataclysm: Dark Days Ahead (CDDA) mobile**: on-screen Ctrl / Alt / Esc / Tab / arrows, 8-direction gesture movement and wait-on-tap, with adjustable label opacity, colors and presets. Based on Hacker's Keyboard 1.40.7.
 
-CDDA is a keyboard-heavy roguelike. Stock phone keyboards do not have Ctrl, Esc, Tab or arrow keys, and they cover half of the game screen. Glass Keyboard gives you the keys the game needs in a compact, transparent layout so you can keep watching the map while you play.
+CDDA is a keyboard-heavy roguelike. Stock phone keyboards do not have Ctrl, Esc, Tab or arrow keys, and they cover half of the game screen. CDDA Glass Keyboard gives you the keys the game needs in a compact, transparent layout so you can keep watching the map while you play.
 
 **Based on:** [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) **1.40.7** (Apache License 2.0). This is a patched community build, not an official Hacker's Keyboard release.
 
@@ -27,10 +27,10 @@ Get **`GlassKeyboard.apk`** from the [latest release](../../releases/latest). Th
 ## Install and update
 
 1. Download `GlassKeyboard.apk` and allow installation from this source.
-2. Enable **Glass Keyboard** in Settings → System → Languages & input → On-screen keyboard.
+2. Enable **CDDA Glass Keyboard** in Settings → System → Languages & input → On-screen keyboard.
 3. To update, install the new APK over the old one.
 
-If Android reports a package conflict on the first update, uninstall the old Glass Keyboard once: the very first public build used a different debug key. All current and future builds use the key above, so later updates install normally.
+If Android reports a package conflict on the first update, uninstall the old CDDA Glass Keyboard once: the very first public build used a different debug key. All current and future builds use the key above, so later updates install normally.
 
 ## How it is built
 

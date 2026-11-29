@@ -183,9 +183,10 @@ print("OK")
 import glob
 for f in glob.glob("app/src/main/res/values*/strings.xml"):
     s = rd(f)
-    s2 = re.sub(r'(<string name="english_ime_name"[^>]*>)[^<]*(</string>)', lambda m: m.group(1) + "Glass Keyboard" + m.group(2), s)
+    s2 = re.sub(r'(<string name="english_ime_name"[^>]*>)[^<]*(</string>)', lambda m: m.group(1) + "CDDA Glass Keyboard" + m.group(2), s)
+    s2 = s2.replace("Hacker\\'s Keyboard", "CDDA Glass Keyboard").replace("Hacker's Keyboard", "CDDA Glass Keyboard")
     if s2 != s: wr(f, s2)
-wr(M, rd(M).replace("Hacker's Keyboard", "Glass Keyboard"))
+wr(M, rd(M).replace("Hacker's Keyboard", "CDDA Glass Keyboard"))
 
 # ===== GLASS v2 =====
 wr("app/src/main/res/values/glass.xml", """<?xml version="1.0" encoding="utf-8"?>
