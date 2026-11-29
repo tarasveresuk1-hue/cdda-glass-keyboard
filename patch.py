@@ -85,6 +85,23 @@ wr("app/src/main/res/xml/locales_config.xml", """<?xml version="1.0" encoding="u
 """)
 
 P = "app/src/main/java/org/pocketworkstation/pckeyboard/"
+
+# Кнопка «More» веде на цей форк, а не на Play Store апстріму
+MAIN = P + "Main.java"
+rep(MAIN, 'private final static String MARKET_URI = "market://search?q=pub:\\"Klaus Weidner\\"";',
+    'private final static String MARKET_URI = "https://github.com/tarasveresuk1-hue/cdda-glass-keyboard";')
+rep("app/src/main/res/values/strings.xml",
+    '<string name="main_setup_get_dicts">More</string>',
+    '<string name="main_setup_get_dicts">Project</string>')
+rep("app/src/main/res/values/strings.xml",
+    '<string name="no_market_warning">Unable to launch Play Store.</string>',
+    '<string name="no_market_warning">Open the project on GitHub instead.</string>')
+rep("uk-strings.xml",
+    '<string name="main_setup_get_dicts">Більше</string>',
+    '<string name="main_setup_get_dicts">Проєкт</string>')
+rep("uk-strings.xml",
+    '<string name="no_market_warning">Не вдалося запустити Play Store.</string>',
+    '<string name="no_market_warning">Відкрийте проєкт на GitHub.</string>')
 L = P + "LatinIME.java"
 rep(L, "import android.support.v4.app.NotificationCompat;",
        "import androidx.core.app.NotificationCompat;\nimport androidx.core.content.ContextCompat;")
@@ -471,10 +488,28 @@ GLASS_STRINGS = {
         <item>en</item><item>uk</item>
     </string-array>
     <string name="glass_label_opacity">Key label opacity</string>
+    <string name="glass_label_opacity_summary">0% hides the letters, 100% makes them fully visible</string>
     <string name="glass_label_color">Key label color</string>
+    <string name="glass_label_color_summary">Theme follows the keyboard theme; pick a fixed color for contrast</string>
+    <string name="glass_label_outline_width">Letter outline width (px)</string>
+    <string name="glass_label_outline_width_summary">0 turns the outline off</string>
+    <string name="glass_label_outline_color">Letter outline color</string>
+    <string name="glass_label_outline_opacity">Letter outline opacity</string>
     <string name="glass_color_preset">Color preset</string>
-    <string name="glass_cdda_mode">CDDA: 8-direction gesture</string>
-    <string name="glass_cdda_threshold">Gesture threshold, px</string>
+    <string name="glass_color_preset_summary">Ready-made combinations of label and outline colors</string>
+    <string name="glass_cdda_mode">CDDA: 8-direction movement</string>
+    <string name="glass_cdda_mode_summary">Drag in one of 8 directions to move, tap to wait</string>
+    <string name="glass_cdda_threshold">Gesture threshold (px)</string>
+    <string name="glass_cdda_threshold_summary">How far you must drag before a direction is detected</string>
+    <string name="glass_cdda_help">How 8-direction movement works</string>
+    <string name="glass_cdda_help_short">Open the gesture guide</string>
+    <string name="glass_cdda_help_text">Turn on the CDDA key, then drag anywhere on the keyboard in the direction you want to move:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   tap   →\n   ↙    ↓    ↘\n  B     J     N\n\nTap without dragging = wait (.) in CDDA. The gesture threshold sets the minimum drag distance.</string>
+    <string-array name="glass_outline_label_names">
+        <item>White</item><item>Black</item><item>Green</item><item>Blue</item><item>Red</item><item>Yellow</item>
+    </string-array>
+    <string-array name="glass_outline_label_values">
+        <item>#FFFFFF</item><item>#000000</item><item>#00E676</item><item>#00E5FF</item><item>#FF5252</item><item>#FFEB3B</item>
+    </string-array>
     <string-array name="glass_label_names">
         <item>Theme</item><item>White</item><item>Green</item><item>Amber</item><item>Blue</item><item>Cyan</item>
     </string-array>
@@ -490,10 +525,28 @@ GLASS_STRINGS = {
         <item>en</item><item>uk</item>
     </string-array>
     <string name="glass_label_opacity">Прозорість літер</string>
+    <string name="glass_label_opacity_summary">0% приховує літери, 100% — повна видимість</string>
     <string name="glass_label_color">Колір літер</string>
+    <string name="glass_label_color_summary">«Як у темі» бере колір теми; інший колір дає контраст</string>
+    <string name="glass_label_outline_width">Товщина контуру літер (px)</string>
+    <string name="glass_label_outline_width_summary">0 вимикає контур</string>
+    <string name="glass_label_outline_color">Колір контуру літер</string>
+    <string name="glass_label_outline_opacity">Прозорість контуру літер</string>
     <string name="glass_color_preset">Кольорова схема</string>
-    <string name="glass_cdda_mode">CDDA: 8 напрямків жестом</string>
-    <string name="glass_cdda_threshold">Чутливість жесту, px</string>
+    <string name="glass_color_preset_summary">Готові поєднання кольорів літер і контуру</string>
+    <string name="glass_cdda_mode">CDDA: рух у 8 напрямках</string>
+    <string name="glass_cdda_mode_summary">Потягніть у потрібний бік — рух; дотик без тяги — очікування</string>
+    <string name="glass_cdda_threshold">Поріг жесту (px)</string>
+    <string name="glass_cdda_threshold_summary">Мінімальна відстань тяги, після якої напрямок розпізнається</string>
+    <string name="glass_cdda_help">Як працює рух у 8 напрямках</string>
+    <string name="glass_cdda_help_short">Відкрити підказку</string>
+    <string name="glass_cdda_help_text">Увімкніть клавішу CDDA, потім тягніть будь-де по клавіатурі у потрібний бік:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   дотик  →\n   ↙    ↓    ↘\n  B     J     N\n\nДотик без тяги = очікування (.) у CDDA. Поріг жесту задає мінімальну відстань.</string>
+    <string-array name="glass_outline_label_names">
+        <item>Білий</item><item>Чорний</item><item>Зелений</item><item>Блакитний</item><item>Червоний</item><item>Жовтий</item>
+    </string-array>
+    <string-array name="glass_outline_label_values">
+        <item>#FFFFFF</item><item>#000000</item><item>#00E676</item><item>#00E5FF</item><item>#FF5252</item><item>#FFEB3B</item>
+    </string-array>
     <string-array name="glass_label_names">
         <item>Як у темі</item><item>Білий</item><item>Зелений</item><item>Бурштин</item><item>Синій</item><item>Ціан</item>
     </string-array>
@@ -511,10 +564,19 @@ for loc, add in GLASS_STRINGS.items():
 rep(G, "public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;",
     """public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;
     public int labelColor = 0, hintColor = 0;
+    public int labelOutlineColor = 0xFFFFFFFF, labelOutlineOpacity = 100, labelOutlineWidth = 2;
     public int labelOpacity = 100, cddaThreshold = 48;
     public boolean cddaMode = false;""")
 
 NEWP = (_ip("pref_label_opacity", "labelOpacity", "100")
+      + _ip("pref_label_outline_width", "labelOutlineWidth", "2")
+      + _ip("pref_label_outline_opacity", "labelOutlineOpacity", "100")
+      + """addStringPref("pref_label_outline_color", new StringPref() {
+            public void set(String val) { try { labelOutlineColor = android.graphics.Color.parseColor(val); } catch (Exception e) { } }
+            public String getDefault() { return "#FFFFFF"; }
+            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
+        });
+        """
       + """addStringPref("pref_label_color", new StringPref() {
             public void set(String val) {
                 try {
@@ -560,28 +622,54 @@ NEW_PREFS = """
                     android:defaultValue="100" hk:minValue="0" hk:maxValue="100" hk:step="5"
                     hk:displayFormat="%.0f%%"
                     android:key="pref_label_opacity"
-                    android:title="@string/glass_label_opacity" android:persistent="true" />
+                    android:title="@string/glass_label_opacity"
+                    android:summary="@string/glass_label_opacity_summary" android:persistent="true" />
+            <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
+                    android:defaultValue="2" hk:minValue="0" hk:maxValue="8" hk:step="1"
+                    hk:displayFormat="%.0f px"
+                    android:key="pref_label_outline_width"
+                    android:title="@string/glass_label_outline_width"
+                    android:summary="@string/glass_label_outline_width_summary" android:persistent="true" />
+            <ListPreference
+                    android:entries="@array/glass_outline_label_names"
+                    android:entryValues="@array/glass_outline_label_values"
+                    android:key="pref_label_outline_color"
+                    android:defaultValue="#FFFFFF" android:persistent="true"
+                    android:title="@string/glass_label_outline_color" />
+            <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
+                    android:defaultValue="100" hk:minValue="0" hk:maxValue="100" hk:step="5"
+                    hk:displayFormat="%.0f%%"
+                    android:key="pref_label_outline_opacity"
+                    android:title="@string/glass_label_outline_opacity" android:persistent="true" />
             <ListPreference
                     android:entries="@array/glass_label_names"
                     android:entryValues="@array/glass_label_values"
                     android:key="pref_label_color"
                     android:defaultValue="default" android:persistent="true"
-                    android:title="@string/glass_label_color" />
+                    android:title="@string/glass_label_color"
+                    android:summary="@string/glass_label_color_summary" />
             <ListPreference
                     android:entries="@array/glass_preset_names"
                     android:entryValues="@array/glass_preset_values"
                     android:key="pref_color_preset"
                     android:defaultValue="default" android:persistent="true"
-                    android:title="@string/glass_color_preset" />
+                    android:title="@string/glass_color_preset"
+                    android:summary="@string/glass_color_preset_summary" />
             <CheckBoxPreference
                     android:key="pref_cdda_mode"
                     android:defaultValue="false" android:persistent="true"
-                    android:title="@string/glass_cdda_mode" />
+                    android:title="@string/glass_cdda_mode"
+                    android:summary="@string/glass_cdda_mode_summary" />
             <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
                     android:defaultValue="48" hk:minValue="16" hk:maxValue="160" hk:step="8"
-                    hk:displayFormat="%.0f"
+                    hk:displayFormat="%.0f px"
                     android:key="pref_cdda_threshold"
-                    android:title="@string/glass_cdda_threshold" android:persistent="true" />
+                    android:title="@string/glass_cdda_threshold"
+                    android:summary="@string/glass_cdda_threshold_summary" android:persistent="true" />
+            <Preference
+                    android:key="pref_cdda_help"
+                    android:title="@string/glass_cdda_help"
+                    android:summary="@string/glass_cdda_help_short" />
 """
 k = rd(X).find('android:key="pref_popup_opacity"')
 if k < 0: sys.exit("НЕ ЗНАЙДЕНО в prefs.xml: pref_popup_opacity")
@@ -604,6 +692,21 @@ rep(V, '        paintHint.setColor(mKeyHintColor);',
         if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);
         paint.setAlpha(labelA);
         paintHint.setAlpha(labelA);""")
+rep(V, '                paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);',
+'                paint.setShadowLayer(mShadowRadius, 0, 0, (mShadowColor & 0x00FFFFFF) | (labelA << 24));')
+rep(V, '                    canvas.drawText(label, centerX, baseline, paint);',
+"""                    if (glass.labelOutlineWidth > 0 && glass.labelOutlineOpacity > 0) {
+                        paint.setStyle(android.graphics.Paint.Style.STROKE);
+                        paint.setStrokeWidth(glass.labelOutlineWidth);
+                        paint.setColor(glass.labelOutlineColor);
+                        paint.setAlpha(Math.round(255f * glass.labelOutlineOpacity / 100f));
+                        canvas.drawText(label, centerX, baseline, paint);
+                        paint.setStyle(android.graphics.Paint.Style.FILL);
+                        paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
+                        if (glass.labelColor != 0) paint.setColor(glass.labelColor);
+                        paint.setAlpha(labelA);
+                    }
+                    canvas.drawText(label, centerX, baseline, paint);""")
 
 # Жест CDDA: 8 напрямків будь-де на клавіатурі
 rep(V, '    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);',
@@ -729,38 +832,60 @@ SET = P + "LatinIMESettings.java"
 rep(SET,
     "        super.onCreate(icicle);\n        addPreferencesFromResource(R.xml.prefs);",
     """        super.onCreate(icicle);
+        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        String lang = sp.getString("app_language", null);
+        if (lang == null) {
+            lang = "en";
+            sp.edit().putString("app_language", "en").commit();
+        }
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
-            if (lm != null && lm.getApplicationLocales().isEmpty()) {
-                lm.setApplicationLocales(android.os.LocaleList.forLanguageTags("en"));
-            }
+            if (lm != null) lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(lang));
         }
         addPreferencesFromResource(R.xml.prefs);
         Preference languagePref = findPreference("app_language");
         if (languagePref != null) {
             if (android.os.Build.VERSION.SDK_INT >= 33) {
                 final android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
-                android.os.LocaleList cur = lm.getApplicationLocales();
-                ((ListPreference) languagePref).setValue(cur.isEmpty() ? "en" : cur.get(0).getLanguage());
+                ((ListPreference) languagePref).setValue(lang);
                 languagePref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
                     public boolean onPreferenceChange(Preference p, Object v) {
-                        lm.setApplicationLocales(android.os.LocaleList.forLanguageTags((String) v));
-                        recreate();
+                        String code = (String) v;
+                        android.preference.PreferenceManager.getDefaultSharedPreferences(LatinIMESettings.this)
+                                .edit().putString("app_language", code).commit();
+                        lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(code));
                         return true;
                     }
                 });
             } else {
                 getPreferenceScreen().removePreference(languagePref);
             }
+        }
+        Preference helpPref = findPreference("pref_cdda_help");
+        if (helpPref != null) {
+            helpPref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                public boolean onPreferenceClick(Preference p) {
+                    new android.app.AlertDialog.Builder(LatinIMESettings.this)
+                            .setTitle(R.string.glass_cdda_help)
+                            .setMessage(R.string.glass_cdda_help_text)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                    return true;
+                }
+            });
         }""")
 rep(IME_JAVA,
     "        super.onCreate();\n        getWindow()",
     """        super.onCreate();
+        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        String lang = sp.getString("app_language", null);
+        if (lang == null) {
+            lang = "en";
+            sp.edit().putString("app_language", "en").commit();
+        }
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
-            if (lm != null && lm.getApplicationLocales().isEmpty()) {
-                lm.setApplicationLocales(android.os.LocaleList.forLanguageTags("en"));
-            }
+            if (lm != null) lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(lang));
         }
         getWindow()""")
 

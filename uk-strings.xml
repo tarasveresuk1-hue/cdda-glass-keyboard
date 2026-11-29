@@ -330,10 +330,10 @@
     <string name="default_popup_content" translatable="false">1</string>
     <string name="voice_not_enabled_warning">Голосове введення недоступне в цій версії.</string>
     <string name="recorrect_warning">До відома: повторне виправлення працює некоректно на пристроях до Gingerbread через відсутність підтримки в операційній системі.</string>
-    <string name="no_market_warning">Не вдалося запустити Play Store.</string>
+    <string name="no_market_warning">Відкрийте проєкт на GitHub.</string>
     <string name="main_setup_configure_imes">Увімкнути клавіатуру</string>
     <string name="main_setup_set_ime">Вибрати метод введення</string>
-    <string name="main_setup_get_dicts">Більше</string>
+    <string name="main_setup_get_dicts">Проєкт</string>
     <string name="main_setup_input_lang">Мови введення</string>
     <string name="main_setup_settings">Налаштування</string>
     <string name="main_setup_test">Тест</string>

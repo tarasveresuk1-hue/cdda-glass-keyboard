@@ -9,10 +9,10 @@ CDDA is a keyboard-heavy roguelike. Stock phone keyboards do not have Ctrl, Esc,
 ## What this build adds
 
 - **Glass look:** adjustable fill and outline colors, fill/outline opacity, corner radius, border width and popup opacity.
-- **Key label opacity** — a separate slider that makes only the letters transparent; the key shapes stay visible.
+- **Key labels:** separate opacity, color, and letter outline (width, color, opacity) so the text stays readable over the game instead of turning into a dark blur.
 - **Label color and color presets:** Default, Green monochrome, Amber, Blue and White. Presets recolor fill, outline, labels and hints together.
 - **UA key** — one tap switches between English and Ukrainian. Enable Ukrainian once in the keyboard's *Input languages* settings.
-- **CDDA key** — toggles gamepad mode. While it is on, drag anywhere on the keyboard in one of eight directions to move your character (`y k u` / `h l` / `b j n`). A tap without dragging sends `.` (wait in CDDA). A sensitivity slider controls the gesture threshold.
+- **CDDA key** — toggles gamepad mode. While it is on, drag anywhere on the keyboard in one of eight directions to move your character (`y k u` / `h l` / `b j n`). A tap without dragging sends `.` (wait in CDDA). A sensitivity slider controls the gesture threshold, and the **How 8-direction movement works** button opens a built-in guide.
 - **Overlay mode** — a floating keyboard window with adjustable size, position and transparency, plus system buttons.
 - Upstream features are kept: Ctrl, Alt, Esc, Tab, arrow keys, number row, multiple layouts and physical-keyboard support.
 
@@ -23,7 +23,7 @@ Get **`cdda-glass-keyboard.apk`** from the [latest release](../../releases/lates
 - Package: `org.pocketworkstation.pckeyboard.alpha`
 - Signing certificate SHA-256: `35:99:B6:CB:1F:40:BE:93:96:C1:6C:C1:5A:DD:CA:43:BF:FE:8F:45:3D:96:1C:86:81:44:5B:91:4B:1F:B3:3F`
 - The signing key (`app/glass-debug.jks`) is committed to this public repository for reproducible hobby builds. Do not reuse that key for anything else.
-- Language: English is the default UI language. Ukrainian is available in the keyboard settings → **Language** (and in Android app settings on Android 13+).
+- Language: English is the default UI language. Ukrainian is available in the keyboard settings → **Language**. The **More** button in the setup screen opens this project on GitHub.
 
 ## Install and update
 
