@@ -501,7 +501,13 @@ GLASS_STRINGS = {
     <string name="glass_cdda_threshold_summary">How far you must drag before a direction is detected</string>
     <string name="glass_cdda_help">How 8-direction movement works</string>
     <string name="glass_cdda_help_short">Open the gesture guide</string>
-    <string name="glass_cdda_help_text">Turn on the CDDA key, then drag anywhere on the keyboard in the direction you want to move:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   tap   →\n   ↙    ↓    ↘\n  B     J     N\n\nTap without dragging = wait (.) in CDDA. The gesture threshold sets the minimum drag distance.</string>
+    <string name="glass_cdda_help_text">Turn on the CDDA key, then drag anywhere on the keyboard in the direction you want to move:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   tap   →\n   ↙    ↓    ↘\n  B     J     N\n\nTap without dragging = wait (.) in CDDA. Hold a direction to repeat the step continuously.</string>
+    <string name="glass_cdda_repeat">Repeat while holding</string>
+    <string name="glass_cdda_repeat_summary">Keep sending the direction while the finger stays down</string>
+    <string name="glass_cdda_repeat_ms">Repeat interval (ms)</string>
+    <string name="glass_cdda_preset">Apply CDDA preset</string>
+    <string name="glass_cdda_preset_summary">Labels 0%, all glass 5%, popups 20%</string>
+    <string name="glass_cdda_preset_done">CDDA preset applied</string>
     <string-array name="glass_outline_label_names">
         <item>White</item><item>Black</item><item>Green</item><item>Blue</item><item>Red</item><item>Yellow</item>
     </string-array>
@@ -538,7 +544,13 @@ GLASS_STRINGS = {
     <string name="glass_cdda_threshold_summary">Мінімальна відстань тяги, після якої напрямок розпізнається</string>
     <string name="glass_cdda_help">Як працює рух у 8 напрямках</string>
     <string name="glass_cdda_help_short">Відкрити підказку</string>
-    <string name="glass_cdda_help_text">Увімкніть клавішу CDDA, потім тягніть будь-де по клавіатурі у потрібний бік:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   дотик  →\n   ↙    ↓    ↘\n  B     J     N\n\nДотик без тяги = очікування (.) у CDDA. Поріг жесту задає мінімальну відстань.</string>
+    <string name="glass_cdda_help_text">Увімкніть клавішу CDDA, потім тягніть будь-де по клавіатурі у потрібний бік:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   дотик  →\n   ↙    ↓    ↘\n  B     J     N\n\nДотик без тяги = очікування (.) у CDDA. Тримайте палець у напрямку, щоб повторювати рух безперервно.</string>
+    <string name="glass_cdda_repeat">Повторювати при утриманні</string>
+    <string name="glass_cdda_repeat_summary">Постійно надсилати напрямок, поки палець на екрані</string>
+    <string name="glass_cdda_repeat_ms">Інтервал повтору (мс)</string>
+    <string name="glass_cdda_preset">Застосувати пресет CDDA</string>
+    <string name="glass_cdda_preset_summary">Літери 0%, скло 5%, спливаючі 20%</string>
+    <string name="glass_cdda_preset_done">Пресет CDDA застосовано</string>
     <string-array name="glass_outline_label_names">
         <item>Білий</item><item>Чорний</item><item>Зелений</item><item>Блакитний</item><item>Червоний</item><item>Жовтий</item>
     </string-array>
@@ -563,8 +575,8 @@ rep(G, "public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;",
     """public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;
     public int labelColor = 0, hintColor = 0;
     public int labelOutlineColor = 0xFFFFFFFF, labelOutlineOpacity = 100, labelOutlineWidth = 2;
-    public int labelOpacity = 100, cddaThreshold = 48;
-    public boolean cddaMode = false;""")
+    public int labelOpacity = 100, cddaThreshold = 48, cddaRepeatMs = 300;
+    public boolean cddaMode = false, cddaRepeat = true;""")
 
 NEWP = (_ip("pref_label_opacity", "labelOpacity", "100")
       + _ip("pref_label_outline_width", "labelOutlineWidth", "2")
@@ -611,7 +623,14 @@ NEWP = (_ip("pref_label_opacity", "labelOpacity", "100")
             public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
         });
         """
-      + _ip("pref_cdda_threshold", "cddaThreshold", "48"))
+      + _ip("pref_cdda_threshold", "cddaThreshold", "48")
+      + _ip("pref_cdda_repeat_ms", "cddaRepeatMs", "300")
+      + """addBooleanPref("pref_cdda_repeat", new BooleanPref() {
+            public boolean getDefault() { return true; }
+            public boolean get() { return cddaRepeat; }
+            public void set(boolean val) { cddaRepeat = val; }
+        });
+""")
 rep(G, "// Set initial values", NEWP + "// Set initial values")
 
 # Екран налаштувань
@@ -664,10 +683,25 @@ NEW_PREFS = """
                     android:key="pref_cdda_threshold"
                     android:title="@string/glass_cdda_threshold"
                     android:summary="@string/glass_cdda_threshold_summary" android:persistent="true" />
+            <CheckBoxPreference
+                    android:key="pref_cdda_repeat"
+                    android:defaultValue="true" android:persistent="true"
+                    android:title="@string/glass_cdda_repeat"
+                    android:summary="@string/glass_cdda_repeat_summary" />
+            <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
+                    android:defaultValue="300" hk:minValue="50" hk:maxValue="1000" hk:step="50"
+                    hk:displayFormat="%.0f ms"
+                    android:key="pref_cdda_repeat_ms"
+                    android:title="@string/glass_cdda_repeat_ms"
+                    android:dependency="pref_cdda_repeat" android:persistent="true" />
             <Preference
                     android:key="pref_cdda_help"
                     android:title="@string/glass_cdda_help"
                     android:summary="@string/glass_cdda_help_short" />
+            <Preference
+                    android:key="pref_cdda_preset"
+                    android:title="@string/glass_cdda_preset"
+                    android:summary="@string/glass_cdda_preset_summary" />
 """
 k = rd(X).find('android:key="pref_popup_opacity"')
 if k < 0: sys.exit("НЕ ЗНАЙДЕНО в prefs.xml: pref_popup_opacity")
@@ -709,7 +743,28 @@ rep(V, '                    canvas.drawText(label, centerX, baseline, paint);',
 # Жест CDDA: 8 напрямків будь-де на клавіатурі
 rep(V, '    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);',
 """    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-    private float mCddaDownX, mCddaDownY;""")
+    private float mCddaDownX, mCddaDownY;
+    private int mCddaRepeatCode;
+    private final android.os.Handler mCddaHandler = new android.os.Handler();
+    private final Runnable mCddaRepeatTask = new Runnable() {
+        public void run() {
+            if (mCddaRepeatCode == 0 || !LatinIME.sKeyboardSettings.cddaRepeat) return;
+            mKeyboardActionListener.onKey(mCddaRepeatCode, null, -1, -1);
+            mCddaHandler.postDelayed(this,
+                    Math.max(50, LatinIME.sKeyboardSettings.cddaRepeatMs));
+        }
+    };
+    private void cddaStopRepeat() {
+        mCddaHandler.removeCallbacks(mCddaRepeatTask);
+        mCddaRepeatCode = 0;
+    }
+    private int cddaDirectionCode(float dx, float dy) {
+        int th = LatinIME.sKeyboardSettings.cddaThreshold;
+        if (Math.abs(dx) < th && Math.abs(dy) < th) return 0;
+        if (Math.abs(dx) > Math.abs(dy) * 2) return dx < 0 ? -303 : -304;
+        if (Math.abs(dy) > Math.abs(dx) * 2) return dy < 0 ? -301 : -306;
+        return dx < 0 ? (dy < 0 ? -300 : -305) : (dy < 0 ? -302 : -307);
+    }""")
 rep(V, '    public boolean onTouchEvent(MotionEvent me) {\n        return onTouchEvent(me, false);\n    }',
 """    public boolean onTouchEvent(MotionEvent me) {
         if (LatinIME.sKeyboardSettings.cddaMode && me.getPointerCount() == 1) {
@@ -730,25 +785,29 @@ rep(V, '    public boolean onTouchEvent(MotionEvent me) {\n        return onTouc
             if (!onToggle) {
                 int act = me.getActionMasked();
                 if (act == MotionEvent.ACTION_DOWN) {
+                    cddaStopRepeat();
                     mCddaDownX = me.getX();
                     mCddaDownY = me.getY();
                     return true;
                 }
-                if (act == MotionEvent.ACTION_UP) {
-                    float dx = me.getX() - mCddaDownX;
-                    float dy = me.getY() - mCddaDownY;
-                    int th = LatinIME.sKeyboardSettings.cddaThreshold;
-                    int code;
-                    if (Math.abs(dx) < th && Math.abs(dy) < th) {
-                        code = -310;
-                    } else if (Math.abs(dx) > Math.abs(dy) * 2) {
-                        code = dx < 0 ? -303 : -304;
-                    } else if (Math.abs(dy) > Math.abs(dx) * 2) {
-                        code = dy < 0 ? -301 : -306;
-                    } else {
-                        code = dx < 0 ? (dy < 0 ? -300 : -305) : (dy < 0 ? -302 : -307);
+                if (act == MotionEvent.ACTION_MOVE) {
+                    int code = cddaDirectionCode(me.getX() - mCddaDownX,
+                            me.getY() - mCddaDownY);
+                    if (code != mCddaRepeatCode) {
+                        cddaStopRepeat();
+                        mCddaRepeatCode = code;
+                        if (code != 0 && LatinIME.sKeyboardSettings.cddaRepeat) {
+                            mCddaHandler.postDelayed(mCddaRepeatTask,
+                                    Math.max(50, LatinIME.sKeyboardSettings.cddaRepeatMs));
+                        }
                     }
-                    mKeyboardActionListener.onKey(code, null, -1, -1);
+                    return true;
+                }
+                if (act == MotionEvent.ACTION_UP) {
+                    cddaStopRepeat();
+                    int code = cddaDirectionCode(me.getX() - mCddaDownX,
+                            me.getY() - mCddaDownY);
+                    mKeyboardActionListener.onKey(code == 0 ? -310 : code, null, -1, -1);
                     return true;
                 }
                 if (act == MotionEvent.ACTION_CANCEL) return true;
@@ -934,6 +993,26 @@ rep(SET,
                     return true;
                 }
             });
+        }
+        Preference presetPref = findPreference("pref_cdda_preset");
+        if (presetPref != null) {
+            presetPref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                public boolean onPreferenceClick(Preference p) {
+                    SharedPreferences sp = android.preference.PreferenceManager
+                            .getDefaultSharedPreferences(LatinIMESettings.this);
+                    SharedPreferences.Editor ed = sp.edit();
+                    ed.putString("pref_label_opacity", "0");
+                    ed.putString("pref_keyboard_opacity", "5");
+                    ed.putString("pref_bg_opacity", "5");
+                    ed.putString("pref_fill_opacity", "5");
+                    ed.putString("pref_outline_opacity", "5");
+                    ed.putString("pref_popup_opacity", "20");
+                    ed.commit();
+                    android.widget.Toast.makeText(LatinIMESettings.this,
+                            R.string.glass_cdda_preset_done, android.widget.Toast.LENGTH_SHORT).show();
+                    return true;
+                }
+            });
         }""")
 
 rep(IME_JAVA,
@@ -995,7 +1074,8 @@ def reorg_prefs():
     for key in ("pref_own_style", "pref_fill_opacity", "pref_fill_color", "pref_outline_width",
                 "pref_outline_opacity", "pref_outline_color", "pref_corner_radius"):
         move(key, shapes)
-    for key in ("pref_cdda_mode", "pref_cdda_threshold", "pref_cdda_help"):
+    for key in ("pref_cdda_mode", "pref_cdda_threshold", "pref_cdda_repeat",
+                "pref_cdda_repeat_ms", "pref_cdda_help", "pref_cdda_preset"):
         move(key, cdda)
 
     keep = {"glass_cat_transparency", "glass_cat_letters", "glass_cat_keys", "glass_cat_cdda"}
@@ -1015,5 +1095,27 @@ def reorg_prefs():
     tree.write(X, encoding="utf-8", xml_declaration=True)
 
 reorg_prefs()
+
+# Поворот екрана:(getMaxWidth) може бути застарілим у момент onConfigurationChanged.
+rep(V,
+    "    public void onDetachedFromWindow() {\n        super.onDetachedFromWindow();",
+    """    public void onDetachedFromWindow() {
+        cddaStopRepeat();
+        super.onDetachedFromWindow();""")
+
+rep(IME_JAVA,
+    "        mConfigurationChanging = false;\n    }\n\n    @Override\n    public View onCreateInputView() {",
+    """        mConfigurationChanging = false;
+        // The view may still report the old width here. Rebuild once the new
+        // layout has settled so keys never stay half-width after rotation.
+        mHandler.postDelayed(new Runnable() {
+            public void run() {
+                if (mKeyboardSwitcher != null) reloadKeyboards();
+            }
+        }, 250);
+    }
+
+    @Override
+    public View onCreateInputView() {""")
 
 print("Glass/CDDA додатки застосовано")
