@@ -417,3 +417,262 @@ rep(L, "mMiniKeyboardContainer = container;", """if (container.getBackground() !
             container.getBackground().setAlpha(Math.round(255f * LatinIME.sKeyboardSettings.keyboardOpacity / 100f * LatinIME.sKeyboardSettings.popupOpacity / 100f));
         }
         mMiniKeyboardContainer = container;""")
+
+# --- Користувацькі додатки Glass/CDDA: літери, кольори, UA, 8 напрямків ---
+# Рядки та масиви для нових префів
+GLASS_ARRAYS = """
+    <string-array name="glass_label_values">
+        <item>default</item><item>#FFFFFF</item><item>#00FF66</item><item>#FFC107</item><item>#42A5F5</item><item>#00BCD4</item>
+    </string-array>
+    <string-array name="glass_preset_values">
+        <item>default</item><item>green</item><item>amber</item><item>blue</item><item>white</item>
+    </string-array>"""
+GLASS_STRINGS = {
+    "values/strings.xml": """
+    <string name="glass_label_opacity">Key label opacity</string>
+    <string name="glass_label_color">Key label color</string>
+    <string name="glass_color_preset">Color preset</string>
+    <string name="glass_cdda_mode">CDDA: 8-direction gesture</string>
+    <string name="glass_cdda_threshold">Gesture threshold, px</string>
+    <string-array name="glass_label_names">
+        <item>Theme</item><item>White</item><item>Green</item><item>Amber</item><item>Blue</item><item>Cyan</item>
+    </string-array>
+    <string-array name="glass_preset_names">
+        <item>Default</item><item>Green monochrome</item><item>Amber</item><item>Blue</item><item>White</item>
+    </string-array>""",
+    "values-uk/strings.xml": """
+    <string name="glass_label_opacity">Прозорість літер</string>
+    <string name="glass_label_color">Колір літер</string>
+    <string name="glass_color_preset">Кольорова схема</string>
+    <string name="glass_cdda_mode">CDDA: 8 напрямків жестом</string>
+    <string name="glass_cdda_threshold">Чутливість жесту, px</string>
+    <string-array name="glass_label_names">
+        <item>Як у темі</item><item>Білий</item><item>Зелений</item><item>Бурштин</item><item>Синій</item><item>Ціан</item>
+    </string-array>
+    <string-array name="glass_preset_names">
+        <item>За замовчуванням</item><item>Зелений монохром</item><item>Бурштин</item><item>Синій</item><item>Білий</item>
+    </string-array>""",
+}
+for loc, add in GLASS_STRINGS.items():
+    p = "app/src/main/res/" + loc
+    t = rd(p)
+    i = t.rfind("</resources>")
+    wr(p, t[:i] + add + (GLASS_ARRAYS if loc == "values/strings.xml" else "") + "\n" + t[i:])
+
+# Поля налаштувань
+rep(G, "public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;",
+    """public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;
+    public int labelColor = 0, hintColor = 0;
+    public int labelOpacity = 100, cddaThreshold = 48;
+    public boolean cddaMode = false;""")
+
+NEWP = (_ip("pref_label_opacity", "labelOpacity", "100")
+      + """addStringPref("pref_label_color", new StringPref() {
+            public void set(String val) {
+                try {
+                    labelColor = (val == null || val.equals("default")) ? 0 : android.graphics.Color.parseColor(val);
+                } catch (Exception e) { labelColor = 0; }
+            }
+            public String getDefault() { return "default"; }
+            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
+        });
+        """
+      + """addStringPref("pref_color_preset", new StringPref() {
+            public void set(String val) {
+                if ("green".equals(val)) {
+                    fillColor = 0xFF0A2A12; outlineColor = 0xFF00FF66;
+                    labelColor = 0xFF00FF66; hintColor = 0xFF008844;
+                } else if ("amber".equals(val)) {
+                    fillColor = 0xFF241A00; outlineColor = 0xFFFFC107;
+                    labelColor = 0xFFFFC107; hintColor = 0xFF8D6E00;
+                } else if ("blue".equals(val)) {
+                    fillColor = 0xFF001424; outlineColor = 0xFF42A5F5;
+                    labelColor = 0xFFE3F2FD; hintColor = 0xFF64B5F6;
+                } else if ("white".equals(val)) {
+                    fillColor = 0xFF222222; outlineColor = 0xFFFFFFFF;
+                    labelColor = 0xFFFFFFFF; hintColor = 0xFFBBBBBB;
+                }
+            }
+            public String getDefault() { return "default"; }
+            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
+        });
+        """
+      + """addBooleanPref("pref_cdda_mode", new BooleanPref() {
+            public void set(boolean val) { cddaMode = val; }
+            public boolean getDefault() { return false; }
+            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
+        });
+        """
+      + _ip("pref_cdda_threshold", "cddaThreshold", "48"))
+rep(G, "// Set initial values", NEWP + "// Set initial values")
+
+# Екран налаштувань
+NEW_PREFS = """
+            <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
+                    android:defaultValue="100" hk:minValue="0" hk:maxValue="100" hk:step="5"
+                    hk:displayFormat="%.0f%%"
+                    android:key="pref_label_opacity"
+                    android:title="@string/glass_label_opacity" android:persistent="true" />
+            <ListPreference
+                    android:entries="@array/glass_label_names"
+                    android:entryValues="@array/glass_label_values"
+                    android:key="pref_label_color"
+                    android:defaultValue="default" android:persistent="true"
+                    android:title="@string/glass_label_color" />
+            <ListPreference
+                    android:entries="@array/glass_preset_names"
+                    android:entryValues="@array/glass_preset_values"
+                    android:key="pref_color_preset"
+                    android:defaultValue="default" android:persistent="true"
+                    android:title="@string/glass_color_preset" />
+            <CheckBoxPreference
+                    android:key="pref_cdda_mode"
+                    android:defaultValue="false" android:persistent="true"
+                    android:title="@string/glass_cdda_mode" />
+            <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
+                    android:defaultValue="48" hk:minValue="16" hk:maxValue="160" hk:step="8"
+                    hk:displayFormat="%.0f"
+                    android:key="pref_cdda_threshold"
+                    android:title="@string/glass_cdda_threshold" android:persistent="true" />
+"""
+k = rd(X).find('android:key="pref_popup_opacity"')
+if k < 0: sys.exit("НЕ ЗНАЙДЕНО в prefs.xml: pref_popup_opacity")
+tt = rd(X)
+j = tt.rfind('            <org.pocketworkstation.pckeyboard.SeekBarPreferenceString', 0, k)
+if j < 0: sys.exit("НЕ ЗНАЙДЕНО в prefs.xml: початок pref_popup_opacity")
+wr(X, tt[:j] + NEW_PREFS + tt[j:])
+
+# Малювання: окрема прозорість і колір літер
+rep(V, '        final Paint paintHint = mPaintHint;',
+"""        final Paint paintHint = mPaintHint;
+        final GlobalKeyboardSettings glass = LatinIME.sKeyboardSettings;
+        int labelA = Math.round(255f * glass.keyboardOpacity / 100f * glass.labelOpacity / 100f);
+        paint.setAlpha(labelA);
+        paintHint.setAlpha(labelA);""")
+rep(V, '            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);',
+"""            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
+            if (glass.labelColor != 0) paint.setColor(glass.labelColor);""")
+rep(V, '        paintHint.setColor(mKeyHintColor);',
+"""        paintHint.setColor(mKeyHintColor);
+        if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);""")
+
+# Жест CDDA: 8 напрямків будь-де на клавіатурі
+rep(V, '    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);',
+"""    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+    private float mCddaDownX, mCddaDownY;""")
+rep(V, '    public boolean onTouchEvent(MotionEvent me) {\n        return onTouchEvent(me, false);\n    }',
+"""    public boolean onTouchEvent(MotionEvent me) {
+        if (LatinIME.sKeyboardSettings.cddaMode && me.getPointerCount() == 1) {
+            boolean onToggle = false;
+            if (mKeys != null) {
+                int px = (int) me.getX() - getPaddingLeft();
+                int py = (int) me.getY() - getPaddingTop();
+                for (Key k : mKeys) {
+                    if (k != null && k.codes != null && k.codes.length > 0
+                            && (k.codes[0] == -210 || k.codes[0] == -211)
+                            && px >= k.x && px <= k.x + k.width
+                            && py >= k.y && py <= k.y + k.height) {
+                        onToggle = true;
+                        break;
+                    }
+                }
+            }
+            if (!onToggle) {
+                int act = me.getActionMasked();
+                if (act == MotionEvent.ACTION_DOWN) {
+                    mCddaDownX = me.getX();
+                    mCddaDownY = me.getY();
+                    return true;
+                }
+                if (act == MotionEvent.ACTION_UP) {
+                    float dx = me.getX() - mCddaDownX;
+                    float dy = me.getY() - mCddaDownY;
+                    int th = LatinIME.sKeyboardSettings.cddaThreshold;
+                    int code;
+                    if (Math.abs(dx) < th && Math.abs(dy) < th) {
+                        code = -310;
+                    } else if (Math.abs(dx) > Math.abs(dy) * 2) {
+                        code = dx < 0 ? -303 : -304;
+                    } else if (Math.abs(dy) > Math.abs(dx) * 2) {
+                        code = dy < 0 ? -301 : -306;
+                    } else {
+                        code = dx < 0 ? (dy < 0 ? -300 : -305) : (dy < 0 ? -302 : -307);
+                    }
+                    mKeyboardActionListener.onKey(code, null);
+                    return true;
+                }
+                if (act == MotionEvent.ACTION_CANCEL) return true;
+            }
+        }
+        return onTouchEvent(me, false);
+    }""")
+
+# Обробка кодів у IME
+CDDA_IME = """        if (primaryCode >= -307 && primaryCode <= -300) {
+            int[] cd = { KeyEvent.KEYCODE_Y, KeyEvent.KEYCODE_K, KeyEvent.KEYCODE_U,
+                    KeyEvent.KEYCODE_H, KeyEvent.KEYCODE_L, KeyEvent.KEYCODE_B,
+                    KeyEvent.KEYCODE_J, KeyEvent.KEYCODE_N };
+            sendDownUpKeyEvents(cd[-300 - primaryCode]);
+            return;
+        }
+        if (primaryCode == -310) {
+            sendDownUpKeyEvents(KeyEvent.KEYCODE_PERIOD);
+            return;
+        }
+        if (primaryCode == -211) {
+            SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(this);
+            boolean next = !sp.getBoolean("pref_cdda_mode", false);
+            sp.edit().putBoolean("pref_cdda_mode", next).apply();
+            sKeyboardSettings.cddaMode = next;
+            return;
+        }
+        if (primaryCode == -210) {
+            boolean wantUk = true;
+            Locale cur = mLanguageSwitcher.getInputLocale();
+            if (cur != null && "uk".equals(cur.getLanguage())) wantUk = false;
+            for (int i = 0; i < 12; i++) {
+                Locale l = mLanguageSwitcher.getInputLocale();
+                boolean isUk = l != null && "uk".equals(l.getLanguage());
+                if (isUk == wantUk) break;
+                mLanguageSwitcher.next();
+            }
+            int kbMode = mKeyboardSwitcher.getKeyboardMode();
+            reloadKeyboards();
+            mKeyboardSwitcher.makeKeyboards(true);
+            mKeyboardSwitcher.setKeyboardMode(kbMode, 0, mEnableVoiceButton && mEnableVoice);
+            initSuggest(mLanguageSwitcher.getInputLanguage());
+            mAutoCapActive = mAutoCapPref && mLanguageSwitcher.allowAutoCap();
+            mDeadKeysActive = mLanguageSwitcher.allowDeadKeys();
+            updateShiftKeyState(getCurrentInputEditorInfo());
+            setCandidatesViewShown(isPredictionOn());
+            mLanguageSwitcher.persist();
+            return;
+        }
+"""
+IME_JAVA = P + "LatinIME.java"
+rep(IME_JAVA, '        long when = SystemClock.uptimeMillis();', CDDA_IME + '        long when = SystemClock.uptimeMillis();')
+
+# Дві клавіші-перемикачі в qwerty
+QB = "app/src/main/res/xml/kbd_qwerty.xml"
+t = rd(QB)
+anchor = """        <Key
+            android:codes="@integer/key_return"
+            android:keyIcon="@drawable/sym_keyboard_return"
+            android:iconPreview="@drawable/sym_keyboard_feedback_return"
+            android:keyWidth="20%p"
+            android:isModifier="true"
+            android:keyEdgeFlags="right" />"""
+if anchor not in t:
+    sys.exit("НЕ ЗНАЙДЕНО конекст для клавіш UA/CDDA в kbd_qwerty.xml")
+t = t.replace(anchor, """        <Key
+            android:codes="-210"
+            android:keyLabel="UA"
+            android:keyWidth="10%p" />
+        <Key
+            android:codes="-211"
+            android:keyLabel="CDDA"
+            android:keyWidth="12%p" />
+""" + anchor, 1)
+wr(QB, t)
+
+print("Glass/CDDA додатки застосовано")

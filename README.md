@@ -16,6 +16,14 @@ Transparent on-screen keyboard for Android, built for playing **Cataclysm: DDA o
 3. Set opacity to about 40-60%.
 4. In CDDA: Options > Graphics, set Software rendering to No.
 
+## New in this version
+- **Key label opacity** — separate slider, makes only the letters transparent (background stays as-is).
+- **Key label color / color presets** — including **Green monochrome**; instantly recolors fill, outline, labels and hints.
+- **UA / CDDA keys** at the bottom row. `UA` toggles English ↔ Ukrainian (Ukrainian must be enabled once in *Input languages*). `CDDA` toggles the gamepad mode.
+- **CDDA gesture mode** — drag anywhere on the keyboard in one of 8 directions to move (`y k u / h l / b j n`). A tap without dragging sends `.` (wait in CDDA).
+- Gesture sensitivity slider (16–160 px).
+
 ## Notes
 - Debug-signed build, installs alongside the original Hacker's Keyboard.
 - Tested on OnePlus Nord, Android 16. Overlay behavior may differ on other devices.
+- Build: clone upstream 1.40.7 into this folder, run `python3 patch.py`, then build the `app` module with Gradle.
