@@ -23,6 +23,7 @@ Get **`cdda-glass-keyboard.apk`** from the [latest release](../../releases/lates
 - Package: `org.pocketworkstation.pckeyboard.alpha`
 - Signing certificate SHA-256: `35:99:B6:CB:1F:40:BE:93:96:C1:6C:C1:5A:DD:CA:43:BF:FE:8F:45:3D:96:1C:86:81:44:5B:91:4B:1F:B3:3F`
 - The signing key (`app/glass-debug.jks`) is committed to this public repository for reproducible hobby builds. Do not reuse that key for anything else.
+- Language: English is the default UI language. Ukrainian is available in the keyboard settings → **Language** (and in Android app settings on Android 13+).
 
 ## Install and update
 
