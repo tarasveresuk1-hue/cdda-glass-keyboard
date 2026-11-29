@@ -840,7 +840,11 @@ public final class LocaleHelper {
     public static String saved(Context c) {
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(c);
         String tag = sp.getString("app_language", null);
-        if (tag == null || (!tag.equals("en") && !tag.equals("uk"))) {
+        // One-time migration: earlier builds could persist uk by accident.
+        if (!sp.contains("app_language_init_v2")) {
+            tag = "en";
+            sp.edit().putString("app_language", tag).putBoolean("app_language_init_v2", true).commit();
+        } else if (tag == null || (!tag.equals("en") && !tag.equals("uk"))) {
             tag = "en";
             sp.edit().putString("app_language", tag).commit();
         }
