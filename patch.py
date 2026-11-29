@@ -36,14 +36,22 @@ android {
         applicationId 'org.pocketworkstation.pckeyboard.alpha'
         minSdkVersion 21
         targetSdkVersion 34
-        versionCode 1040008
-        versionName "1.40.7-glass2"
+        versionCode 1040009
+        versionName "1.40.7-glass3"
         ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
         externalNativeBuild { cmake { cppFlags "" } }
     }
+    signingConfigs {
+        glass {
+            storeFile file('glass-debug.jks')
+            storePassword 'glassdebug'
+            keyAlias 'glass'
+            keyPassword 'glassdebug'
+        }
+    }
     buildTypes {
-        release { minifyEnabled false }
-        debug { minifyEnabled false }
+        release { minifyEnabled false; signingConfig signingConfigs.glass }
+        debug { minifyEnabled false; signingConfig signingConfigs.glass }
     }
     externalNativeBuild { cmake { path "CMakeLists.txt" } }
     compileOptions {

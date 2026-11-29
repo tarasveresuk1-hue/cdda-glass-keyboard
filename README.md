@@ -2,6 +2,8 @@
 
 Transparent on-screen keyboard for Android, built for playing **Cataclysm: DDA on a phone**. Fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) 1.40.7 (Apache 2.0): full PC-style layout with Ctrl, Alt, Esc, Tab and arrow keys.
 
+**Current build:** `1.40.7-glass3`, `versionCode 1040009`. All CI builds are signed with the checked-in `app/glass-debug.jks`, so new builds install **as updates** over each other. The first install over the old `latest` release still needs a one-time uninstall — that APK was signed with a different debug key.
+
 ## Why for CDDA
 - The keyboard floats over the game, so the game does not shrink or leave a black strip under the keys.
 - Adjustable transparency lets you see the map through the keyboard.
