@@ -2,8 +2,12 @@
 <resources>
     <string name="glass_screen_title">Glass: вигляд і прозорість</string>
     <string name="glass_screen_summary">Прозорість, контур і заливка кнопок, режим накладання</string>
+    <string name="glass_cat_general">Загальні</string>
     <string name="glass_cat_transparency">Прозорість</string>
-    <string name="glass_cat_buttons">Кнопки</string>
+    <string name="glass_cat_letters">Літери</string>
+    <string name="glass_cat_keys">Форма клавіш</string>
+    <string name="glass_cat_cdda">Керування CDDA</string>
+    <string name="glass_key_outline_color">Колір контуру клавіш</string>
     <string name="glass_total_opacity">Загальна прозорість (усього)</string>
     <string name="glass_bg_opacity">Прозорість тла клавіатури</string>
     <string name="glass_popup_opacity">Прозорість спливних підказок</string>

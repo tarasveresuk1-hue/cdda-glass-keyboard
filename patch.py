@@ -204,8 +204,12 @@ wr("app/src/main/res/values/glass.xml", """<?xml version="1.0" encoding="utf-8"?
 <resources>
     <string name="glass_screen_title">Glass: look and transparency</string>
     <string name="glass_screen_summary">Opacity, button outline and fill, overlay mode</string>
+    <string name="glass_cat_general">General</string>
     <string name="glass_cat_transparency">Transparency</string>
-    <string name="glass_cat_buttons">Buttons</string>
+    <string name="glass_cat_letters">Letters</string>
+    <string name="glass_cat_keys">Key shapes</string>
+    <string name="glass_cat_cdda">CDDA controls</string>
+    <string name="glass_key_outline_color">Key outline color</string>
     <string name="glass_total_opacity">Overall opacity (everything)</string>
     <string name="glass_bg_opacity">Keyboard background opacity</string>
     <string name="glass_popup_opacity">Popup key preview opacity</string>
@@ -822,32 +826,78 @@ t = t.replace(anchor, """        <Key
 wr(QB, t)
 
 # --- Мова застосунку: English за замовчуванням, укр через налаштування
+wr(P + "LocaleHelper.java", r"""package org.pocketworkstation.pckeyboard;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
+import java.util.Locale;
+
+public final class LocaleHelper {
+    private LocaleHelper() {}
+
+    /** Saved UI language; English until the user explicitly chooses Ukrainian. */
+    public static String saved(Context c) {
+        SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(c);
+        String tag = sp.getString("app_language", null);
+        if (tag == null || (!tag.equals("en") && !tag.equals("uk"))) {
+            tag = "en";
+            sp.edit().putString("app_language", tag).commit();
+        }
+        return tag;
+    }
+
+    /** Wrap a context so resources are already in the chosen language. */
+    public static Context wrap(Context base) {
+        Locale locale = new Locale(saved(base));
+        Locale.setDefault(locale);
+        android.content.res.Configuration conf =
+                new android.content.res.Configuration(base.getResources().getConfiguration());
+        conf.setLocale(locale);
+        return base.createConfigurationContext(conf);
+    }
+}""" )
+
+wr(P + "GlassApp.java", r"""package org.pocketworkstation.pckeyboard;
+
+import android.app.Application;
+import android.content.Context;
+
+public class GlassApp extends Application {
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(LocaleHelper.wrap(base));
+    }
+}""" )
+
+wr(M, rd(M).replace("<application ", '<application android:name=".GlassApp" ', 1))
+
 SET = P + "LatinIMESettings.java"
+rep(SET,
+    "    @Override\n    protected void onCreate(Bundle icicle) {",
+    """    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LocaleHelper.wrap(base));
+    }
+
+    @Override
+    protected void onCreate(Bundle icicle) {""")
 rep(SET,
     "        super.onCreate(icicle);\n        addPreferencesFromResource(R.xml.prefs);",
     """        super.onCreate(icicle);
-        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
-        String lang = sp.getString("app_language", null);
-        if (lang == null) {
-            lang = "en";
-            sp.edit().putString("app_language", "en").commit();
-        }
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
-            if (lm != null) lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(lang));
-        }
         addPreferencesFromResource(R.xml.prefs);
         Preference languagePref = findPreference("app_language");
         if (languagePref != null) {
             if (android.os.Build.VERSION.SDK_INT >= 33) {
                 final android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
-                ((ListPreference) languagePref).setValue(lang);
+                ((ListPreference) languagePref).setValue(LocaleHelper.saved(this));
                 languagePref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
                     public boolean onPreferenceChange(Preference p, Object v) {
                         String code = (String) v;
                         android.preference.PreferenceManager.getDefaultSharedPreferences(LatinIMESettings.this)
                                 .edit().putString("app_language", code).commit();
                         lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(code));
+                        recreate();
                         return true;
                     }
                 });
@@ -868,19 +918,85 @@ rep(SET,
                 }
             });
         }""")
+
 rep(IME_JAVA,
-    "        super.onCreate();\n        getWindow()",
-    """        super.onCreate();
-        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
-        String lang = sp.getString("app_language", null);
-        if (lang == null) {
-            lang = "en";
-            sp.edit().putString("app_language", "en").commit();
-        }
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
-            if (lm != null) lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(lang));
-        }
-        getWindow()""")
+    "    @Override\n    public void onCreate() {",
+    """    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LocaleHelper.wrap(base));
+    }
+
+    @Override
+    public void onCreate() {""")
+
+# --- Переосмислені налаштування: логічні категорії, без дублювань
+def reorg_prefs():
+    import xml.etree.ElementTree as ET
+    AND = "{http://schemas.android.com/apk/res/android}"
+    ET.register_namespace("android", AND[1:-1])
+    ET.register_namespace("hk", "http://schemas.android.com/apk/res-auto")
+    tree = ET.parse(X)
+    root = tree.getroot()
+
+    def find(key):
+        for parent in root.iter():
+            for child in list(parent):
+                if child.get(AND + "key") == key:
+                    return parent, child
+        return None, None
+
+    def move(key, container):
+        parent, child = find(key)
+        if child is not None:
+            parent.remove(child)
+            container.append(child)
+
+    def category(container, title, key):
+        parent, existing = find(key)
+        if existing is not None:
+            return existing
+        c = ET.Element("PreferenceCategory", {AND + "title": title, AND + "key": key})
+        container.append(c)
+        return c
+
+    _, glass = find("glass_screen")
+    general = ET.Element("PreferenceCategory", {AND + "title": "@string/glass_cat_general"})
+    root.insert(list(root).index(glass), general)
+    move("app_language", general)
+
+    trans = category(glass, "@string/glass_cat_transparency", "glass_cat_transparency")
+    letters = category(glass, "@string/glass_cat_letters", "glass_cat_letters")
+    shapes = category(glass, "@string/glass_cat_keys", "glass_cat_keys")
+    cdda = category(glass, "@string/glass_cat_cdda", "glass_cat_cdda")
+
+    for key in ("pref_keyboard_opacity", "pref_bg_opacity", "pref_popup_opacity",
+                "pref_overlay_mode"):
+        move(key, trans)
+    for key in ("pref_label_opacity", "pref_label_outline_width", "pref_label_outline_color",
+                "pref_label_outline_opacity", "pref_label_color", "pref_color_preset"):
+        move(key, letters)
+    for key in ("pref_own_style", "pref_fill_opacity", "pref_fill_color", "pref_outline_width",
+                "pref_outline_opacity", "pref_outline_color", "pref_corner_radius"):
+        move(key, shapes)
+    for key in ("pref_cdda_mode", "pref_cdda_threshold", "pref_cdda_help"):
+        move(key, cdda)
+
+    keep = {"glass_cat_transparency", "glass_cat_letters", "glass_cat_keys", "glass_cat_cdda"}
+    for child in list(glass):
+        if (child.tag.endswith("PreferenceCategory") and len(child) == 0
+                and child.get(AND + "key") not in keep):
+            glass.remove(child)
+
+    for el in root.iter():
+        key = el.get(AND + "key")
+        if key == "pref_outline_color":
+            el.set(AND + "title", "@string/glass_key_outline_color")
+        if key in ("pref_fill_color", "pref_fill_opacity", "pref_outline_color",
+                   "pref_outline_width", "pref_outline_opacity", "pref_corner_radius"):
+            el.set(AND + "dependency", "pref_own_style")
+
+    tree.write(X, encoding="utf-8", xml_declaration=True)
+
+reorg_prefs()
 
 print("Glass/CDDA додатки застосовано")
