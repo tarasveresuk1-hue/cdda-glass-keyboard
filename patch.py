@@ -577,7 +577,7 @@ NEWP = (_ip("pref_label_opacity", "labelOpacity", "100")
                     labelColor = (val == null || val.equals("default")) ? 0 : android.graphics.Color.parseColor(val);
                 } catch (Exception e) { labelColor = 0; }
             }
-            public String getDefault() { return "default"; }
+            public String getDefault() { return "#FFFFFF"; }
             public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
         });
         """
@@ -639,7 +639,7 @@ NEW_PREFS = """
                     android:entries="@array/glass_label_names"
                     android:entryValues="@array/glass_label_values"
                     android:key="pref_label_color"
-                    android:defaultValue="default" android:persistent="true"
+                    android:defaultValue="#FFFFFF" android:persistent="true"
                     android:title="@string/glass_label_color"
                     android:summary="@string/glass_label_color_summary" />
             <ListPreference
