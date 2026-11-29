@@ -18,7 +18,7 @@ CDDA is a keyboard-heavy roguelike. Stock phone keyboards do not have Ctrl, Esc,
 
 ## Download
 
-Get **`GlassKeyboard.apk`** from the [latest release](../../releases/latest). The filename is always the same; it is always the newest build.
+Get **`cdda-glass-keyboard.apk`** from the [latest release](../../releases/latest). The filename is always the same; it is always the newest build.
 
 - Package: `org.pocketworkstation.pckeyboard.alpha`
 - Signing certificate SHA-256: `35:99:B6:CB:1F:40:BE:93:96:C1:6C:C1:5A:DD:CA:43:BF:FE:8F:45:3D:96:1C:86:81:44:5B:91:4B:1F:B3:3F`
@@ -26,7 +26,7 @@ Get **`GlassKeyboard.apk`** from the [latest release](../../releases/latest). Th
 
 ## Install and update
 
-1. Download `GlassKeyboard.apk` and allow installation from this source.
+1. Download `cdda-glass-keyboard.apk` and allow installation from this source.
 2. Enable **CDDA Glass Keyboard** in Settings → System → Languages & input → On-screen keyboard.
 3. To update, install the new APK over the old one.
 

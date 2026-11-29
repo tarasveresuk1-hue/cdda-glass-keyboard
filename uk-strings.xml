@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="english_ime_name">CDDA Скляна клавіатура</string>
+    <string name="english_ime_name">CDDA Glass Keyboard</string>
     <string name="english_ime_settings">Налаштування CDDA Скляної клавіатури</string>
     <string name="english_ime_input_options">Параметри введення</string>
     <string name="title_keyboard_view_settings">Налаштування вигляду клавіатури</string>
@@ -377,8 +377,8 @@
     <string name="seek_pref_0">0%</string>
     <string name="seek_pref_val">x%</string>
     <string name="seek_pref_max">100%</string>
-    <string name="notification_channel_name">CDDA Скляна клавіатура</string>
-    <string name="notification_channel_description">CDDA Скляна клавіатура</string>
+    <string name="notification_channel_name">CDDA Glass Keyboard</string>
+    <string name="notification_channel_description">CDDA Glass Keyboard</string>
     <string name="notification_action_settings">Налаштування</string>
 
     <string name="added_word">Додане слово: %s</string>

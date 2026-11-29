@@ -403,6 +403,18 @@ t = t[:s] + t[e:]
 m = t.find("\n    <PreferenceCategory")
 if m < 0: sys.exit("НЕ ЗНАЙДЕНО в prefs.xml: перша PreferenceCategory")
 wr(X, t[:m] + "\n" + blk + t[m:])
+# --- перемикач мови застосунку (English за замовчуванням)
+t = rd(X)
+lang = '''    <ListPreference android:key="app_language"
+        android:title="@string/glass_language"
+        android:entries="@array/glass_language_names"
+        android:entryValues="@array/glass_language_values"
+        android:defaultValue="en"
+        android:persistent="true" />
+'''
+anchor = '    <PreferenceScreen\n            android:key="glass_screen"'
+if anchor not in t: sys.exit("НЕ ЗНАЙДЕНО в prefs.xml: glass_screen для мови")
+wr(X, t.replace(anchor, lang + anchor, 1))
 
 # --- прозорість бабла прев'ю
 L = "app/src/main/java/org/pocketworkstation/pckeyboard/LatinKeyboardBaseView.java"
@@ -451,6 +463,13 @@ wr("app/src/main/res/values-uk/glass.xml", rd("uk-glass.xml"))
 
 GLASS_STRINGS = {
     "values/strings.xml": """
+    <string name="glass_language">Language</string>
+    <string-array name="glass_language_names">
+        <item>English</item><item>Українська</item>
+    </string-array>
+    <string-array name="glass_language_values">
+        <item>en</item><item>uk</item>
+    </string-array>
     <string name="glass_label_opacity">Key label opacity</string>
     <string name="glass_label_color">Key label color</string>
     <string name="glass_color_preset">Color preset</string>
@@ -463,6 +482,13 @@ GLASS_STRINGS = {
         <item>Default</item><item>Green monochrome</item><item>Amber</item><item>Blue</item><item>White</item>
     </string-array>""",
     "values-uk/strings.xml": """
+    <string name="glass_language">Мова</string>
+    <string-array name="glass_language_names">
+        <item>English</item><item>Українська</item>
+    </string-array>
+    <string-array name="glass_language_values">
+        <item>en</item><item>uk</item>
+    </string-array>
     <string name="glass_label_opacity">Прозорість літер</string>
     <string name="glass_label_color">Колір літер</string>
     <string name="glass_color_preset">Кольорова схема</string>
@@ -696,5 +722,45 @@ t = t.replace(anchor, """        <Key
             android:keyWidth="12%p" />
 """ + anchor, 1)
 wr(QB, t)
+
+# --- Мова застосунку: English за замовчуванням, укр через налаштування
+SET = P + "LatinIMESettings.java"
+rep(SET,
+    "        super.onCreate(icicle);\n        addPreferencesFromResource(R.xml.prefs);",
+    """        super.onCreate(icicle);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
+            if (lm != null && lm.getApplicationLocales().isEmpty()) {
+                lm.setApplicationLocales(android.os.LocaleList.forLanguageTags("en"));
+            }
+        }
+        addPreferencesFromResource(R.xml.prefs);
+        Preference languagePref = findPreference("app_language");
+        if (languagePref != null) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                final android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
+                android.os.LocaleList cur = lm.getApplicationLocales();
+                ((ListPreference) languagePref).setValue(cur.isEmpty() ? "en" : cur.get(0).getLanguage());
+                languagePref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+                    public boolean onPreferenceChange(Preference p, Object v) {
+                        lm.setApplicationLocales(android.os.LocaleList.forLanguageTags((String) v));
+                        recreate();
+                        return true;
+                    }
+                });
+            } else {
+                getPreferenceScreen().removePreference(languagePref);
+            }
+        }""")
+rep(IME_JAVA,
+    "        super.onCreate();\n        getWindow()",
+    """        super.onCreate();
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
+            if (lm != null && lm.getApplicationLocales().isEmpty()) {
+                lm.setApplicationLocales(android.os.LocaleList.forLanguageTags("en"));
+            }
+        }
+        getWindow()""")
 
 print("Glass/CDDA додатки застосовано")

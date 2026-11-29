@@ -53,5 +53,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk GlassKeyboard.apk
-          gh release upload latest GlassKeyboard.apk --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk cdda-glass-keyboard.apk
+          gh release upload latest cdda-glass-keyboard.apk --clobber
