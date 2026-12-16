@@ -4,7 +4,7 @@
     <string name="glass_screen_summary">Прозорість, контур і заливка кнопок, режим накладання</string>
     <string name="glass_cat_general">Загальні</string>
     <string name="glass_cat_transparency">Прозорість</string>
-    <string name="glass_cat_letters">Літери</string>
+    <string name="glass_cat_letters">Уся клавіатура</string>
     <string name="glass_cat_keys">Форма клавіш</string>
     <string name="glass_cat_cdda">Керування CDDA</string>
     <string name="glass_key_outline_color">Колір контуру клавіш</string>

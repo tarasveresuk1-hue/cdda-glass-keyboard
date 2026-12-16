@@ -206,7 +206,7 @@ wr("app/src/main/res/values/glass.xml", """<?xml version="1.0" encoding="utf-8"?
     <string name="glass_screen_summary">Opacity, button outline and fill, overlay mode</string>
     <string name="glass_cat_general">General</string>
     <string name="glass_cat_transparency">Transparency</string>
-    <string name="glass_cat_letters">Letters</string>
+    <string name="glass_cat_letters">Whole keyboard</string>
     <string name="glass_cat_keys">Key shapes</string>
     <string name="glass_cat_cdda">CDDA controls</string>
     <string name="glass_key_outline_color">Key outline color</string>
@@ -316,7 +316,6 @@ rep(G, "public boolean overlayMode = false;", """public boolean overlayMode = fa
     public int bgOpacity = 100, fillOpacity = 100, outlineOpacity = 100;
     public int outlineWidth = 2, cornerRadius = 6;
     public boolean ownStyle = true;
-    public boolean solidKeys = false;
     public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;""")
 
 def _ip(key, field, default):
@@ -347,11 +346,6 @@ NEWP = (_ip("pref_bg_opacity", "bgOpacity", "100")
             public boolean getDefault() { return true; }
             public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
         });
-        addBooleanPref("pref_solid_keys", new BooleanPref() {
-            public void set(boolean val) { solidKeys = val; }
-            public boolean getDefault() { return false; }
-            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
-        });
 
         """)
 rep(G, "// Set initial values", NEWP + "// Set initial values")
@@ -369,7 +363,7 @@ GLASS_JAVA = """
             if (s == android.R.attr.state_pressed || s == android.R.attr.state_checked) hi = true;
         }
         float master = gs.keyboardOpacity / 100f;
-        int base = gs.solidKeys ? 0xFFFFFFFF : gs.fillColor;
+        int base = gs.fillColor;
         int cr = android.graphics.Color.red(base);
         int cg = android.graphics.Color.green(base);
         int cb = android.graphics.Color.blue(base);
@@ -378,7 +372,7 @@ GLASS_JAVA = """
             cg += (255 - cg) * 35 / 100;
             cb += (255 - cb) * 35 / 100;
         }
-        int fa = gs.solidKeys ? 255 : Math.round(255 * master * gs.fillOpacity / 100f);
+        int fa = Math.round(255 * master * gs.fillOpacity / 100f);
         mGlassFill.setStyle(android.graphics.Paint.Style.FILL);
         mGlassFill.setColor(android.graphics.Color.argb(fa, cr, cg, cb));
         float sw = gs.outlineWidth * dens;
@@ -402,8 +396,24 @@ mm = re.search(r'public class LatinKeyboardBaseView\b[^{]*\{', t)
 if not mm: sys.exit("НЕ ЗНАЙДЕНО в LatinKeyboardBaseView: оголошення класу")
 wr(V, t[:mm.end()] + GLASS_JAVA + t[mm.end():])
 
+# Іконки (Enter/Shift/Backspace) малювалися з alpha=255 — тепер слухаються загальної прозорості.
+rep(V, """                shouldDrawIcon = shouldDrawLabelAndIcon(key);
+            }
+            Drawable icon = key.icon;""",
+"""                shouldDrawIcon = shouldDrawLabelAndIcon(key);
+            }
+            Drawable icon = key.icon;
+            if (icon != null) icon.setAlpha(labelA);""")
+rep(V, """                canvas.translate(-drawableX, -drawableY);
+            }
+            canvas.translate(-key.x - kbdPaddingLeft, -key.y - kbdPaddingTop);""",
+"""                canvas.translate(-drawableX, -drawableY);
+            }
+            if (icon != null) icon.setAlpha(255);
+            canvas.translate(-key.x - kbdPaddingLeft, -key.y - kbdPaddingTop);""")
+
 rx(V, r'if \(mBackgroundAlpha != 255\) \{\s*keyBackground\.setAlpha\(mBackgroundAlpha\);\s*\}\s*keyBackground\.draw\(canvas\);',
- """if (LatinIME.sKeyboardSettings.ownStyle || LatinIME.sKeyboardSettings.solidKeys) {
+ """if (LatinIME.sKeyboardSettings.ownStyle) {
                 drawGlassKey(canvas, keyBackground.getBounds().right, keyBackground.getBounds().bottom, drawableState);
             } else {
                 if (mBackgroundAlpha != 255) {
@@ -491,14 +501,14 @@ GLASS_STRINGS = {
     <string-array name="glass_language_values">
         <item>en</item><item>uk</item>
     </string-array>
-    <string name="glass_label_opacity">Key label opacity</string>
-    <string name="glass_label_opacity_summary">0% hides the letters, 100% makes them fully visible</string>
+    <string name="glass_label_opacity">Opacity of all keys</string>
+    <string name="glass_label_opacity_summary">0% hides every key (letters, symbols, Enter), 100% makes them fully visible</string>
     <string name="glass_label_color">Key label color</string>
     <string name="glass_label_color_summary">Theme follows the keyboard theme; pick a fixed color for contrast</string>
-    <string name="glass_label_outline_width">Letter outline width (px)</string>
+    <string name="glass_label_outline_width">Glyph outline width (px)</string>
     <string name="glass_label_outline_width_summary">0 turns the outline off</string>
-    <string name="glass_label_outline_color">Letter outline color</string>
-    <string name="glass_label_outline_opacity">Letter outline opacity</string>
+    <string name="glass_label_outline_color">Glyph outline color</string>
+    <string name="glass_label_outline_opacity">Glyph outline opacity</string>
     <string name="glass_color_preset">Color preset</string>
     <string name="glass_color_preset_summary">Ready-made combinations of label and outline colors</string>
     <string name="glass_cdda_mode">CDDA: joystick (8 directions)</string>
@@ -514,8 +524,6 @@ GLASS_STRINGS = {
     <string name="glass_cdda_preset">Apply CDDA preset</string>
     <string name="glass_cdda_preset_summary">Labels 0%, all glass 5%, popups 20%</string>
     <string name="glass_cdda_preset_done">CDDA preset applied</string>
-    <string name="glass_solid_keys">Solid white keys (opaque)</string>
-    <string name="glass_solid_keys_sum">Every key, including Enter, gets a solid white background that stays opaque</string>
     <string-array name="glass_outline_label_names">
         <item>White</item><item>Black</item><item>Green</item><item>Blue</item><item>Red</item><item>Yellow</item>
     </string-array>
@@ -536,16 +544,16 @@ GLASS_STRINGS = {
     <string-array name="glass_language_values">
         <item>en</item><item>uk</item>
     </string-array>
-    <string name="glass_label_opacity">Прозорість літер</string>
-    <string name="glass_label_opacity_summary">0% приховує літери, 100% — повна видимість</string>
-    <string name="glass_label_color">Колір літер</string>
+    <string name="glass_label_opacity">Прозорість усіх клавіш</string>
+    <string name="glass_label_opacity_summary">0% приховує всі клавіші (літери, символи, Enter), 100% — повна видимість</string>
+    <string name="glass_label_color">Колір знаків</string>
     <string name="glass_label_color_summary">«Як у темі» бере колір теми; інший колір дає контраст</string>
-    <string name="glass_label_outline_width">Товщина контуру літер (px)</string>
+    <string name="glass_label_outline_width">Товщина контуру знаків (px)</string>
     <string name="glass_label_outline_width_summary">0 вимикає контур</string>
-    <string name="glass_label_outline_color">Колір контуру літер</string>
-    <string name="glass_label_outline_opacity">Прозорість контуру літер</string>
+    <string name="glass_label_outline_color">Колір контуру знаків</string>
+    <string name="glass_label_outline_opacity">Прозорість контуру знаків</string>
     <string name="glass_color_preset">Кольорова схема</string>
-    <string name="glass_color_preset_summary">Готові поєднання кольорів літер і контуру</string>
+    <string name="glass_color_preset_summary">Готові поєднання кольорів знаків і контуру</string>
     <string name="glass_cdda_mode">CDDA: джойстик (8 напрямків)</string>
     <string name="glass_cdda_mode_summary">Потягніть у потрібний бік — рух; дотик без тяги — очікування</string>
     <string name="glass_cdda_threshold">Поріг жесту (px)</string>
@@ -557,10 +565,8 @@ GLASS_STRINGS = {
     <string name="glass_cdda_repeat_summary">Постійно надсилати напрямок, поки палець на екрані</string>
     <string name="glass_cdda_repeat_ms">Інтервал повтору (мс)</string>
     <string name="glass_cdda_preset">Застосувати пресет CDDA</string>
-    <string name="glass_cdda_preset_summary">Літери 0%, скло 5%, спливаючі 20%</string>
+    <string name="glass_cdda_preset_summary">Знаки 0%, скло 5%, спливаючі 20%</string>
     <string name="glass_cdda_preset_done">Пресет CDDA застосовано</string>
-    <string name="glass_solid_keys">Білі непрозорі клавіші</string>
-    <string name="glass_solid_keys_sum">Усі клавіші, включно з Enter, мають суцільне біле тло, яке не стає прозорим</string>
     <string-array name="glass_outline_label_names">
         <item>Білий</item><item>Чорний</item><item>Зелений</item><item>Блакитний</item><item>Червоний</item><item>Жовтий</item>
     </string-array>
@@ -646,11 +652,6 @@ rep(G, "// Set initial values", NEWP + "// Set initial values")
 
 # Екран налаштувань
 NEW_PREFS = """
-            <CheckBoxPreference
-                    android:key="pref_solid_keys"
-                    android:title="@string/glass_solid_keys"
-                    android:summary="@string/glass_solid_keys_sum"
-                    android:defaultValue="false" android:persistent="true" />
             <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
                     android:defaultValue="100" hk:minValue="0" hk:maxValue="100" hk:step="5"
                     hk:displayFormat="%.0f%%"
@@ -733,13 +734,11 @@ rep(V, '        final Paint paintHint = mPaintHint;',
         int labelA = Math.round(255f * glass.labelOpacity / 100f);""")
 rep(V, '            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);',
 """            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
-            if (glass.solidKeys) paint.setColor(0xFF222222);
-            else if (glass.labelColor != 0) paint.setColor(glass.labelColor);
+            if (glass.labelColor != 0) paint.setColor(glass.labelColor);
             paint.setAlpha(labelA);""")
 rep(V, '        paintHint.setColor(mKeyHintColor);',
 """        paintHint.setColor(mKeyHintColor);
-        if (glass.solidKeys) paintHint.setColor(0xFF555555);
-        else if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);
+        if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);
         paint.setAlpha(labelA);
         paintHint.setAlpha(labelA);""")
 rep(V, '                paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);',
@@ -753,8 +752,7 @@ rep(V, '                    canvas.drawText(label, centerX, baseline, paint);',
                         canvas.drawText(label, centerX, baseline, paint);
                         paint.setStyle(android.graphics.Paint.Style.FILL);
                         paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
-                        if (glass.solidKeys) paint.setColor(0xFF222222);
-            else if (glass.labelColor != 0) paint.setColor(glass.labelColor);
+                        if (glass.labelColor != 0) paint.setColor(glass.labelColor);
                         paint.setAlpha(labelA);
                     }
                     canvas.drawText(label, centerX, baseline, paint);""")
@@ -1103,7 +1101,7 @@ def reorg_prefs():
     for key in ("pref_keyboard_opacity", "pref_bg_opacity", "pref_popup_opacity",
                 "pref_overlay_mode"):
         move(key, trans)
-    for key in ("pref_solid_keys", "pref_label_opacity", "pref_label_outline_width", "pref_label_outline_color",
+    for key in ("pref_label_opacity", "pref_label_outline_width", "pref_label_outline_color",
                 "pref_label_outline_opacity", "pref_label_color", "pref_color_preset"):
         move(key, letters)
     for key in ("pref_own_style", "pref_fill_opacity", "pref_fill_color", "pref_outline_width",
