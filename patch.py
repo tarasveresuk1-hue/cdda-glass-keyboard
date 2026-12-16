@@ -316,6 +316,7 @@ rep(G, "public boolean overlayMode = false;", """public boolean overlayMode = fa
     public int bgOpacity = 100, fillOpacity = 100, outlineOpacity = 100;
     public int outlineWidth = 2, cornerRadius = 6;
     public boolean ownStyle = true;
+    public boolean solidKeys = false;
     public int fillColor = 0xFF333333, outlineColor = 0xFFFFFFFF;""")
 
 def _ip(key, field, default):
@@ -346,6 +347,11 @@ NEWP = (_ip("pref_bg_opacity", "bgOpacity", "100")
             public boolean getDefault() { return true; }
             public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
         });
+        addBooleanPref("pref_solid_keys", new BooleanPref() {
+            public void set(boolean val) { solidKeys = val; }
+            public boolean getDefault() { return false; }
+            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
+        });
 
         """)
 rep(G, "// Set initial values", NEWP + "// Set initial values")
@@ -363,7 +369,7 @@ GLASS_JAVA = """
             if (s == android.R.attr.state_pressed || s == android.R.attr.state_checked) hi = true;
         }
         float master = gs.keyboardOpacity / 100f;
-        int base = gs.fillColor;
+        int base = gs.solidKeys ? 0xFFFFFFFF : gs.fillColor;
         int cr = android.graphics.Color.red(base);
         int cg = android.graphics.Color.green(base);
         int cb = android.graphics.Color.blue(base);
@@ -372,7 +378,7 @@ GLASS_JAVA = """
             cg += (255 - cg) * 35 / 100;
             cb += (255 - cb) * 35 / 100;
         }
-        int fa = Math.round(255 * master * gs.fillOpacity / 100f);
+        int fa = gs.solidKeys ? 255 : Math.round(255 * master * gs.fillOpacity / 100f);
         mGlassFill.setStyle(android.graphics.Paint.Style.FILL);
         mGlassFill.setColor(android.graphics.Color.argb(fa, cr, cg, cb));
         float sw = gs.outlineWidth * dens;
@@ -397,7 +403,7 @@ if not mm: sys.exit("НЕ ЗНАЙДЕНО в LatinKeyboardBaseView: оголо�
 wr(V, t[:mm.end()] + GLASS_JAVA + t[mm.end():])
 
 rx(V, r'if \(mBackgroundAlpha != 255\) \{\s*keyBackground\.setAlpha\(mBackgroundAlpha\);\s*\}\s*keyBackground\.draw\(canvas\);',
- """if (LatinIME.sKeyboardSettings.ownStyle) {
+ """if (LatinIME.sKeyboardSettings.ownStyle || LatinIME.sKeyboardSettings.solidKeys) {
                 drawGlassKey(canvas, keyBackground.getBounds().right, keyBackground.getBounds().bottom, drawableState);
             } else {
                 if (mBackgroundAlpha != 255) {
@@ -508,6 +514,8 @@ GLASS_STRINGS = {
     <string name="glass_cdda_preset">Apply CDDA preset</string>
     <string name="glass_cdda_preset_summary">Labels 0%, all glass 5%, popups 20%</string>
     <string name="glass_cdda_preset_done">CDDA preset applied</string>
+    <string name="glass_solid_keys">Solid white keys (opaque)</string>
+    <string name="glass_solid_keys_sum">Every key, including Enter, gets a solid white background that stays opaque</string>
     <string-array name="glass_outline_label_names">
         <item>White</item><item>Black</item><item>Green</item><item>Blue</item><item>Red</item><item>Yellow</item>
     </string-array>
@@ -551,6 +559,8 @@ GLASS_STRINGS = {
     <string name="glass_cdda_preset">Застосувати пресет CDDA</string>
     <string name="glass_cdda_preset_summary">Літери 0%, скло 5%, спливаючі 20%</string>
     <string name="glass_cdda_preset_done">Пресет CDDA застосовано</string>
+    <string name="glass_solid_keys">Білі непрозорі клавіші</string>
+    <string name="glass_solid_keys_sum">Усі клавіші, включно з Enter, мають суцільне біле тло, яке не стає прозорим</string>
     <string-array name="glass_outline_label_names">
         <item>Білий</item><item>Чорний</item><item>Зелений</item><item>Блакитний</item><item>Червоний</item><item>Жовтий</item>
     </string-array>
@@ -636,6 +646,11 @@ rep(G, "// Set initial values", NEWP + "// Set initial values")
 
 # Екран налаштувань
 NEW_PREFS = """
+            <CheckBoxPreference
+                    android:key="pref_solid_keys"
+                    android:title="@string/glass_solid_keys"
+                    android:summary="@string/glass_solid_keys_sum"
+                    android:defaultValue="false" android:persistent="true" />
             <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
                     android:defaultValue="100" hk:minValue="0" hk:maxValue="100" hk:step="5"
                     hk:displayFormat="%.0f%%"
@@ -718,11 +733,13 @@ rep(V, '        final Paint paintHint = mPaintHint;',
         int labelA = Math.round(255f * glass.labelOpacity / 100f);""")
 rep(V, '            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);',
 """            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
-            if (glass.labelColor != 0) paint.setColor(glass.labelColor);
+            if (glass.solidKeys) paint.setColor(0xFF222222);
+            else if (glass.labelColor != 0) paint.setColor(glass.labelColor);
             paint.setAlpha(labelA);""")
 rep(V, '        paintHint.setColor(mKeyHintColor);',
 """        paintHint.setColor(mKeyHintColor);
-        if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);
+        if (glass.solidKeys) paintHint.setColor(0xFF555555);
+        else if (glass.hintColor != 0) paintHint.setColor(glass.hintColor);
         paint.setAlpha(labelA);
         paintHint.setAlpha(labelA);""")
 rep(V, '                paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);',
@@ -736,7 +753,8 @@ rep(V, '                    canvas.drawText(label, centerX, baseline, paint);',
                         canvas.drawText(label, centerX, baseline, paint);
                         paint.setStyle(android.graphics.Paint.Style.FILL);
                         paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
-                        if (glass.labelColor != 0) paint.setColor(glass.labelColor);
+                        if (glass.solidKeys) paint.setColor(0xFF222222);
+            else if (glass.labelColor != 0) paint.setColor(glass.labelColor);
                         paint.setAlpha(labelA);
                     }
                     canvas.drawText(label, centerX, baseline, paint);""")
@@ -1085,7 +1103,7 @@ def reorg_prefs():
     for key in ("pref_keyboard_opacity", "pref_bg_opacity", "pref_popup_opacity",
                 "pref_overlay_mode"):
         move(key, trans)
-    for key in ("pref_label_opacity", "pref_label_outline_width", "pref_label_outline_color",
+    for key in ("pref_solid_keys", "pref_label_opacity", "pref_label_outline_width", "pref_label_outline_color",
                 "pref_label_outline_opacity", "pref_label_color", "pref_color_preset"):
         move(key, letters)
     for key in ("pref_own_style", "pref_fill_opacity", "pref_fill_color", "pref_outline_width",
