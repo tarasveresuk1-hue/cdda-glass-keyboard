@@ -495,11 +495,11 @@ GLASS_STRINGS = {
     <string name="glass_label_outline_opacity">Letter outline opacity</string>
     <string name="glass_color_preset">Color preset</string>
     <string name="glass_color_preset_summary">Ready-made combinations of label and outline colors</string>
-    <string name="glass_cdda_mode">CDDA: 8-direction movement</string>
+    <string name="glass_cdda_mode">CDDA: joystick (8 directions)</string>
     <string name="glass_cdda_mode_summary">Drag in one of 8 directions to move, tap to wait</string>
     <string name="glass_cdda_threshold">Gesture threshold (px)</string>
     <string name="glass_cdda_threshold_summary">How far you must drag before a direction is detected</string>
-    <string name="glass_cdda_help">How 8-direction movement works</string>
+    <string name="glass_cdda_help">How the CDDA joystick works</string>
     <string name="glass_cdda_help_short">Open the gesture guide</string>
     <string name="glass_cdda_help_text">Turn on the CDDA key, then drag anywhere on the keyboard in the direction you want to move:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   tap   →\n   ↙    ↓    ↘\n  B     J     N\n\nTap without dragging = wait (.) in CDDA. Hold a direction to repeat the step continuously.</string>
     <string name="glass_cdda_repeat">Repeat while holding</string>
@@ -538,11 +538,11 @@ GLASS_STRINGS = {
     <string name="glass_label_outline_opacity">Прозорість контуру літер</string>
     <string name="glass_color_preset">Кольорова схема</string>
     <string name="glass_color_preset_summary">Готові поєднання кольорів літер і контуру</string>
-    <string name="glass_cdda_mode">CDDA: рух у 8 напрямках</string>
+    <string name="glass_cdda_mode">CDDA: джойстик (8 напрямків)</string>
     <string name="glass_cdda_mode_summary">Потягніть у потрібний бік — рух; дотик без тяги — очікування</string>
     <string name="glass_cdda_threshold">Поріг жесту (px)</string>
     <string name="glass_cdda_threshold_summary">Мінімальна відстань тяги, після якої напрямок розпізнається</string>
-    <string name="glass_cdda_help">Як працює рух у 8 напрямках</string>
+    <string name="glass_cdda_help">Як працює джойстик CDDA</string>
     <string name="glass_cdda_help_short">Відкрити підказку</string>
     <string name="glass_cdda_help_text">Увімкніть клавішу CDDA, потім тягніть будь-де по клавіатурі у потрібний бік:\n\n  Y     K     U\n   ↖    ↑    ↗\n  ←   дотик  →\n   ↙    ↓    ↘\n  B     J     N\n\nДотик без тяги = очікування (.) у CDDA. Тримайте палець у напрямку, щоб повторювати рух безперервно.</string>
     <string name="glass_cdda_repeat">Повторювати при утриманні</string>
@@ -741,7 +741,7 @@ rep(V, '                    canvas.drawText(label, centerX, baseline, paint);',
                     }
                     canvas.drawText(label, centerX, baseline, paint);""")
 
-# Жест CDDA: 8 напрямків будь-де на клавіатурі
+# Жест CDDA: джойстик (8 напрямків) будь-де на клавіатурі
 rep(V, '    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);',
 """    private final android.graphics.Paint mGlassStroke = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
     private float mCddaDownX, mCddaDownY;
@@ -860,6 +860,21 @@ CDDA_IME = """        if (primaryCode >= -307 && primaryCode <= -300) {
         }
 """
 IME_JAVA = P + "LatinIME.java"
+
+# Поки джойстик увімкнено — інші жестові дії (swipe) не працюють.
+rep(IME_JAVA, "    public boolean swipeUp() {",
+"""    public boolean swipeUp() {
+        if (sKeyboardSettings.cddaMode) return false;""")
+rep(IME_JAVA, "    public boolean swipeDown() {",
+"""    public boolean swipeDown() {
+        if (sKeyboardSettings.cddaMode) return false;""")
+rep(IME_JAVA, "    public boolean swipeLeft() {",
+"""    public boolean swipeLeft() {
+        if (sKeyboardSettings.cddaMode) return false;""")
+rep(IME_JAVA, "    public boolean swipeRight() {",
+"""    public boolean swipeRight() {
+        if (sKeyboardSettings.cddaMode) return false;""")
+
 rep(IME_JAVA, '        long when = SystemClock.uptimeMillis();', CDDA_IME + '        long when = SystemClock.uptimeMillis();')
 
 # Дві клавіші-перемикачі в qwerty
@@ -1098,7 +1113,44 @@ def reorg_prefs():
 
 reorg_prefs()
 
-# Поворот екрана:(getMaxWidth) може бути застарілим у момент onConfigurationChanged.
+# Поворот екрана: getMaxWidth() може бути застарілим у onConfigurationChanged.
+KS="app/src/main/java/org/pocketworkstation/pckeyboard/KeyboardSwitcher.java"
+ks=rd(KS)
+oldks="""    public void makeKeyboards(boolean forceCreate) {
+        mFullMode = LatinIME.sKeyboardSettings.keyboardMode;
+        mSymbolsId = makeSymbolsId(mHasVoice && !mVoiceOnPrimary);
+        mSymbolsShiftedId = makeSymbolsShiftedId(mHasVoice && !mVoiceOnPrimary);
+
+        if (forceCreate)
+            mKeyboards.clear();
+        // Configuration change is coming after the keyboard gets recreated. So
+        // don't rely on that.
+        // If keyboards have already been made, check if we have a screen width
+        // change and
+        // create the keyboard layouts again at the correct orientation
+        int displayWidth = mInputMethodService.getMaxWidth();
+        if (displayWidth == mLastDisplayWidth)
+            return;
+        mLastDisplayWidth = displayWidth;
+        if (!forceCreate)
+            mKeyboards.clear();
+    }"""
+newks="""    public void makeKeyboards(boolean forceCreate) {
+        mFullMode = LatinIME.sKeyboardSettings.keyboardMode;
+        mSymbolsId = makeSymbolsId(mHasVoice && !mVoiceOnPrimary);
+        mSymbolsShiftedId = makeSymbolsShiftedId(mHasVoice && !mVoiceOnPrimary);
+
+        if (forceCreate) mKeyboards.clear();
+        // Use DisplayMetrics, not getMaxWidth(): stale during onConfigurationChanged.
+        int displayWidth = mContext.getResources().getDisplayMetrics().widthPixels;
+        if (displayWidth == mLastDisplayWidth && !forceCreate) return;
+        mLastDisplayWidth = displayWidth;
+        if (!forceCreate) mKeyboards.clear();
+    }"""
+if oldks in ks:
+    wr(KS, ks.replace(oldks, newks))
+
+# cddaStopRepeat hook
 rep(V,
     "    public void onDetachedFromWindow() {\n        super.onDetachedFromWindow();",
     """    public void onDetachedFromWindow() {
