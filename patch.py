@@ -1142,7 +1142,7 @@ newks="""    public void makeKeyboards(boolean forceCreate) {
 
         if (forceCreate) mKeyboards.clear();
         // Use DisplayMetrics, not getMaxWidth(): stale during onConfigurationChanged.
-        int displayWidth = mContext.getResources().getDisplayMetrics().widthPixels;
+        int displayWidth = mInputMethodService.getResources().getDisplayMetrics().widthPixels;
         if (displayWidth == mLastDisplayWidth && !forceCreate) return;
         mLastDisplayWidth = displayWidth;
         if (!forceCreate) mKeyboards.clear();
