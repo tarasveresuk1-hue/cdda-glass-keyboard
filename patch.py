@@ -403,7 +403,7 @@ rep(V, """                shouldDrawIcon = shouldDrawLabelAndIcon(key);
 """                shouldDrawIcon = shouldDrawLabelAndIcon(key);
             }
             Drawable icon = key.icon;
-            if (icon != null) icon.setAlpha(labelA);""")
+            if (icon != null) icon.setAlpha(Math.max(labelA, 35));""")
 rep(V, """                canvas.translate(-drawableX, -drawableY);
             }
             canvas.translate(-key.x - kbdPaddingLeft, -key.y - kbdPaddingTop);""",
@@ -1034,7 +1034,7 @@ rep(SET,
                     SharedPreferences sp = android.preference.PreferenceManager
                             .getDefaultSharedPreferences(LatinIMESettings.this);
                     SharedPreferences.Editor ed = sp.edit();
-                    ed.putString("pref_label_opacity", "0");
+                    ed.putString("pref_label_opacity", "15");
                     ed.putString("pref_keyboard_opacity", "5");
                     ed.putString("pref_bg_opacity", "5");
                     ed.putString("pref_fill_opacity", "5");
